@@ -451,6 +451,27 @@
       margin-bottom: 6px;
     }
 
+    .tpl-split-v {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tpl-split-h {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+    }
+
+    .tpl-panel-cell {
+      flex: 1;
+      background: #27272a;
+      border-radius: 3px;
+      border: 1px solid #3f3f46;
+    }
+
     .tpl-title {
       font-size: 13px;
       font-weight: 600;
@@ -504,13 +525,13 @@
       background: var(--surface);
       border: 1.5px dashed var(--border-strong);
       border-radius: var(--radius);
-      padding: 36px 20px;
+      padding: 28px 20px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -545,7 +566,7 @@
 
     .step2-preview-card canvas {
       max-width: 100%;
-      max-height: 260px;
+      max-height: 280px;
       width: auto;
       height: auto;
       border: 1px solid var(--border);
@@ -553,18 +574,38 @@
     }
 
     .ratio-section {
-      margin-top: 16px;
+      margin-top: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
     }
 
+    .bg-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .bg-swatch {
+      height: 32px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .bg-swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px #ffffff;
+    }
+
     /* STEP 3: EDITOR */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 356px 1fr;
       min-height: 0;
     }
 
@@ -580,8 +621,8 @@
     .tabs {
       display: flex;
       border-bottom: 1px solid var(--border);
-      padding: 0 12px;
-      gap: 4px;
+      padding: 0 8px;
+      gap: 2px;
       background: var(--surface);
       position: sticky;
       top: 0;
@@ -593,10 +634,12 @@
       border: none;
       border-bottom: 2px solid transparent;
       border-radius: 0;
-      padding: 11px 10px 10px;
-      font-size: 13px;
+      padding: 11px 8px 10px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--muted);
+      flex: 1;
+      text-align: center;
     }
 
     .tab-btn:hover {
@@ -658,7 +701,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 64px;
     }
 
     input[type="text"]:focus,
@@ -672,6 +715,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
     }
 
     .segmented {
@@ -791,11 +840,54 @@
       margin-top: 12px;
     }
 
+    .extra-text-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .extra-text-item {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .extra-text-item.active {
+      border-color: var(--border-strong);
+      background: var(--soft);
+    }
+
+    .extra-text-item input[type="text"] {
+      flex: 1;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+
     .note {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
       margin-top: 8px;
+    }
+
+    .draw-toggle {
+      height: 40px;
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .draw-toggle.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
     }
 
     /* DRAFTS */
@@ -952,7 +1044,11 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    #meme-canvas:active {
+    #meme-canvas.draw-cursor {
+      cursor: crosshair;
+    }
+
+    #meme-canvas:active:not(.draw-cursor) {
       cursor: grabbing;
     }
 
@@ -1112,11 +1208,6 @@
         position: static;
       }
 
-      .tab-btn {
-        flex: 1;
-        text-align: center;
-      }
-
       input[type="text"],
       select,
       textarea {
@@ -1198,7 +1289,7 @@
           </div>
           <div>
             <div class="tpl-title">Klasik</div>
-            <div class="tpl-desc">Teks Impact di bagian atas dan bawah gambar.</div>
+            <div class="tpl-desc">Teks atas dan bawah gambar yang bisa digeser.</div>
           </div>
         </button>
 
@@ -1257,6 +1348,32 @@
             <div class="tpl-desc">Bingkai hitam dengan judul di bawah foto.</div>
           </div>
         </button>
+
+        <button type="button" class="tpl-card" data-tpl="split-v">
+          <div class="tpl-preview">
+            <div class="tpl-split-v">
+              <div class="tpl-panel-cell"></div>
+              <div class="tpl-panel-cell"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tpl-title">2 Panel (Atas-Bawah)</div>
+            <div class="tpl-desc">Bandingkan dua gambar secara vertikal.</div>
+          </div>
+        </button>
+
+        <button type="button" class="tpl-card" data-tpl="split-h">
+          <div class="tpl-preview">
+            <div class="tpl-split-h">
+              <div class="tpl-panel-cell"></div>
+              <div class="tpl-panel-cell"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tpl-title">2 Panel (Kiri-Kanan)</div>
+            <div class="tpl-desc">Bandingkan dua gambar berdampingan.</div>
+          </div>
+        </button>
       </div>
 
       <div id="home-drafts-section" class="home-drafts hidden">
@@ -1274,21 +1391,32 @@
     </div>
   </section>
 
-  <!-- TAHAP 2: UNGGAH GAMBAR & RASIO -->
+  <!-- TAHAP 2: UNGGAH GAMBAR, LATAR & RASIO -->
   <section id="step-2" class="step-view">
     <div class="step-container">
       <div class="step-header">
         <h2>Tambahkan gambar</h2>
-        <p>Unggah foto dari perangkat kamu dan atur rasio kanvas. Langkah ini boleh dilewati jika ingin memakai latar polos.</p>
+        <p>Unggah foto, tempel dari clipboard (Ctrl+V), atau pilih latar polos bawaan.</p>
       </div>
 
       <div class="upload-layout">
         <div>
           <label class="dropzone" id="step2-dropzone" for="image-input">
-            <strong id="file-label-text">Pilih gambar atau seret ke sini</strong>
-            <span>Mendukung JPG, PNG, dan WebP</span>
+            <strong id="file-label-text">Pilih gambar 1 atau seret ke sini</strong>
+            <span>JPG, PNG, WebP · atau tekan Ctrl+V</span>
           </label>
           <input class="file-input-hidden" type="file" id="image-input" accept="image/*" />
+
+          <div id="slot2-wrap" class="hidden" style="margin-top:10px;">
+            <label class="dropzone" id="step2-dropzone-2" for="image-input-2" style="padding:18px;">
+              <strong id="file-label-text-2">Pilih gambar 2 (panel kedua)</strong>
+              <span>Untuk format 2 panel perbandingan</span>
+            </label>
+            <input class="file-input-hidden" type="file" id="image-input-2" accept="image/*" />
+            <div style="text-align:right; margin-top:6px;">
+              <button type="button" class="btn btn-sm hidden" id="remove-image-2-btn">Hapus gambar 2</button>
+            </div>
+          </div>
 
           <div class="ratio-section">
             <div class="field-label" style="margin-bottom:8px;">Rasio kanvas</div>
@@ -1301,6 +1429,40 @@
             <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
               <span class="mono" id="step2-dim-info" style="color:var(--muted);">760 × 480 px</span>
               <button type="button" class="btn btn-sm hidden" id="remove-image-btn">Hapus gambar</button>
+            </div>
+          </div>
+
+          <div class="ratio-section">
+            <div class="field-label">Galeri latar kosong bawaan</div>
+            <div class="bg-gallery" id="bg-gallery">
+              <button type="button" class="bg-swatch active" data-bg="dark" title="Gelap" style="background:#1f1f23;"></button>
+              <button type="button" class="bg-swatch" data-bg="white" title="Putih" style="background:#f4f4f5;"></button>
+              <button type="button" class="bg-swatch" data-bg="grid" title="Grid" style="background:#18181b; background-image:linear-gradient(#3f3f46 1px,transparent 1px),linear-gradient(90deg,#3f3f46 1px,transparent 1px); background-size:8px 8px;"></button>
+              <button type="button" class="bg-swatch" data-bg="sunset" title="Gradasi Senja" style="background:linear-gradient(135deg,#f97316,#ec4899,#6366f1);"></button>
+              <button type="button" class="bg-swatch" data-bg="ocean" title="Gradasi Biru" style="background:linear-gradient(135deg,#0f172a,#0284c7,#22d3ee);"></button>
+              <button type="button" class="bg-swatch" data-bg="paper" title="Kertas" style="background:#e7e5e4;"></button>
+            </div>
+          </div>
+
+          <div class="ratio-section">
+            <div class="field-label" style="margin-bottom:8px;">Crop, zoom &amp; putar gambar 1</div>
+            <div class="field">
+              <label for="img-zoom">Zoom <span class="field-val" id="img-zoom-val">1.0×</span></label>
+              <input type="range" id="img-zoom" min="1" max="3" step="0.05" value="1" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="img-pan-x">Geser X <span class="field-val" id="img-pan-x-val">0</span></label>
+                <input type="range" id="img-pan-x" min="-100" max="100" value="0" />
+              </div>
+              <div class="field">
+                <label for="img-pan-y">Geser Y <span class="field-val" id="img-pan-y-val">0</span></label>
+                <input type="range" id="img-pan-y" min="-100" max="100" value="0" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <button type="button" class="btn btn-sm" id="img-rotate-btn">Putar 90° (<span id="img-rot-val">0°</span>)</button>
+              <button type="button" class="btn btn-sm" id="img-crop-reset-btn">Reset posisi</button>
             </div>
           </div>
         </div>
@@ -1326,6 +1488,7 @@
           <button type="button" class="tab-btn active" data-tab="tab-teks">Teks</button>
           <button type="button" class="tab-btn" data-tab="tab-efek">Efek</button>
           <button type="button" class="tab-btn" data-tab="tab-stiker">Stiker</button>
+          <button type="button" class="tab-btn" data-tab="tab-kuas">Kuas</button>
           <button type="button" class="tab-btn" data-tab="tab-draft">Draft</button>
         </div>
 
@@ -1339,6 +1502,8 @@
               <option value="tweet">Postingan</option>
               <option value="chat">Pesan chat</option>
               <option value="demotivational">Poster bingkai</option>
+              <option value="split-v">2 Panel (Atas-Bawah)</option>
+              <option value="split-h">2 Panel (Kiri-Kanan)</option>
             </select>
           </div>
 
@@ -1363,11 +1528,23 @@
             <input type="text" id="bottom-text" value="jam 23.59 masih scroll HP" placeholder="Tulis teks penutup..." />
           </div>
 
-          <div class="field">
-            <button type="button" class="btn btn-block btn-sm" id="random-caption-btn">Acak contoh teks</button>
+          <div class="grid-2 field">
+            <button type="button" class="btn btn-sm" id="random-caption-btn">Acak contoh teks</button>
+            <button type="button" class="btn btn-sm" id="reset-text-pos-btn">Reset posisi teks</button>
           </div>
 
           <div class="divider"></div>
+
+          <div class="field">
+            <label for="font-family">Jenis font</label>
+            <select id="font-family">
+              <option value="Impact, 'Arial Black', sans-serif">Impact (Klasik)</option>
+              <option value="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">Arial / Sistem</option>
+              <option value="'Comic Sans MS', 'Chalkboard SE', cursive">Comic Sans</option>
+              <option value="Georgia, serif">Georgia (Serif)</option>
+              <option value="ui-monospace, 'Courier New', monospace">Monospace</option>
+            </select>
+          </div>
 
           <div class="field grid-2">
             <div>
@@ -1395,6 +1572,14 @@
               <input type="color" id="stroke-color" value="#000000" />
             </div>
           </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <button type="button" class="btn btn-block btn-sm" id="add-extra-text-btn">+ Tambah lapisan teks bebas</button>
+            <div class="extra-text-list" id="extra-text-list"></div>
+          </div>
+          <p class="note">Seret langsung teks atas, bawah, atau teks tambahan di kanvas untuk memindahkan posisinya.</p>
         </div>
 
         <!-- TAB: EFEK -->
@@ -1445,7 +1630,7 @@
         <!-- TAB: STIKER -->
         <div id="tab-stiker" class="tab-panel">
           <div class="field">
-            <span class="field-label">Pilih stiker</span>
+            <span class="field-label">Pilih stiker emoji</span>
             <div class="sticker-grid">
               <button type="button" class="sticker-btn" data-emoji="💀">💀</button>
               <button type="button" class="sticker-btn" data-emoji="😭">😭</button>
@@ -1466,6 +1651,11 @@
           </div>
 
           <div class="field">
+            <label class="btn btn-block btn-sm" for="custom-sticker-input">+ Unggah stiker / gambar kustom</label>
+            <input class="file-input-hidden" type="file" id="custom-sticker-input" accept="image/*" />
+          </div>
+
+          <div class="field">
             <label for="sticker-size">Ukuran default <span class="field-val" id="sticker-size-val">72px</span></label>
             <input type="range" id="sticker-size" min="32" max="180" value="72" />
           </div>
@@ -1475,7 +1665,7 @@
             <div class="grid-2" style="margin-top:8px;">
               <div>
                 <label for="sel-sticker-size">Ukuran <span class="field-val" id="sel-size-val">72px</span></label>
-                <input type="range" id="sel-sticker-size" min="28" max="220" value="72" />
+                <input type="range" id="sel-sticker-size" min="28" max="260" value="72" />
               </div>
               <div>
                 <label for="sel-sticker-rot">Rotasi <span class="field-val" id="sel-rot-val">0°</span></label>
@@ -1490,6 +1680,31 @@
             <button type="button" class="btn btn-sm" id="clear-sticker-btn">Hapus semua</button>
           </div>
           <p class="note">Ketuk atau klik stiker di kanvas untuk mengubah ukuran dan rotasi, atau seret untuk memindahkan.</p>
+        </div>
+
+        <!-- TAB: KUAS -->
+        <div id="tab-kuas" class="tab-panel">
+          <div class="field">
+            <button type="button" id="draw-mode-btn" class="draw-toggle">Aktifkan mode kuas</button>
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <label for="brush-color">Warna kuas</label>
+              <input type="color" id="brush-color" value="#ef4444" />
+            </div>
+            <div>
+              <label for="brush-size">Ketebalan <span class="field-val" id="brush-size-val">6px</span></label>
+              <input type="range" id="brush-size" min="2" max="28" value="6" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <button type="button" class="btn btn-sm" id="undo-draw-btn">Undo coretan</button>
+            <button type="button" class="btn btn-danger btn-sm" id="clear-draw-btn">Hapus coretan</button>
+          </div>
+
+          <p class="note">Saat mode kuas aktif, geser jari atau mouse di atas kanvas untuk menggambar lingkaran merah, panah, atau coretan. Matikan kembali untuk menggeser teks dan stiker.</p>
         </div>
 
         <!-- TAB: DRAFT -->
@@ -1532,7 +1747,7 @@
         <canvas id="meme-canvas" width="760" height="480"></canvas>
         <div class="stage-bar">
           <span class="mono" id="resolution-info">760 × 480 px · Asli</span>
-          <span class="shortcut-hint">Ctrl+Z Undo · Ctrl+Y Redo · Del Hapus stiker</span>
+          <span class="shortcut-hint">Ctrl+V Tempel gambar · Ctrl+Z Undo · Del Hapus stiker</span>
         </div>
       </main>
     </div>
@@ -1543,7 +1758,7 @@
     <div class="step-container">
       <div class="step-header">
         <h2>Siap disimpan</h2>
-        <p>Periksa pratinjau akhir di bawah sebelum mengunduh atau membagikan.</p>
+        <p>Pilih format dan kualitas file sebelum mengunduh atau membagikan.</p>
       </div>
 
       <div class="export-layout">
@@ -1554,11 +1769,25 @@
 
         <div class="export-panel">
           <div class="export-meta">
-            <span>Format</span>
+            <span>Format template</span>
             <strong id="export-template-label" style="color:var(--text);">Klasik</strong>
           </div>
 
-          <button type="button" class="btn btn-primary btn-block" id="download-hd-btn">Simpan PNG (Jernih)</button>
+          <div class="field">
+            <label for="export-format">Format file</label>
+            <select id="export-format">
+              <option value="image/png">PNG (Kualitas terbaik)</option>
+              <option value="image/jpeg">JPG (Ukuran ringan)</option>
+              <option value="image/webp">WebP (Modern &amp; hemat)</option>
+            </select>
+          </div>
+
+          <div class="field hidden" id="export-quality-wrap">
+            <label for="export-quality">Kualitas kompresi <span class="field-val" id="export-quality-val">90%</span></label>
+            <input type="range" id="export-quality" min="10" max="100" value="90" />
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="download-hd-btn">Simpan Gambar</button>
           <button type="button" class="btn btn-block" id="download-potato-btn">Unduh 144p (Burik)</button>
           <button type="button" class="btn btn-block" id="copy-btn">Salin ke clipboard</button>
           <button type="button" class="btn btn-block" id="share-btn">Bagikan</button>
@@ -1634,10 +1863,25 @@
     const topEditorActions = document.getElementById("top-editor-actions");
 
     const imageInput = document.getElementById("image-input");
+    const imageInput2 = document.getElementById("image-input-2");
+    const slot2Wrap = document.getElementById("slot2-wrap");
     const fileLabelText = document.getElementById("file-label-text");
+    const fileLabelText2 = document.getElementById("file-label-text-2");
     const removeImageBtn = document.getElementById("remove-image-btn");
+    const removeImage2Btn = document.getElementById("remove-image-2-btn");
     const step2Dropzone = document.getElementById("step2-dropzone");
+    const step2Dropzone2 = document.getElementById("step2-dropzone-2");
     const step2DimInfo = document.getElementById("step2-dim-info");
+
+    const imgZoomInput = document.getElementById("img-zoom");
+    const imgZoomVal = document.getElementById("img-zoom-val");
+    const imgPanXInput = document.getElementById("img-pan-x");
+    const imgPanXVal = document.getElementById("img-pan-x-val");
+    const imgPanYInput = document.getElementById("img-pan-y");
+    const imgPanYVal = document.getElementById("img-pan-y-val");
+    const imgRotateBtn = document.getElementById("img-rotate-btn");
+    const imgRotVal = document.getElementById("img-rot-val");
+    const imgCropResetBtn = document.getElementById("img-crop-reset-btn");
 
     const templateMode = document.getElementById("template-mode");
     const tweetMeta = document.getElementById("tweet-meta");
@@ -1646,17 +1890,22 @@
     const topTextInput = document.getElementById("top-text");
     const bottomTextInput = document.getElementById("bottom-text");
     const bottomTextGroup = document.getElementById("bottom-text-group");
+    const fontFamilySelect = document.getElementById("font-family");
     const fontSizeInput = document.getElementById("font-size");
     const fontSizeVal = document.getElementById("font-size-val");
     const textTransformMode = document.getElementById("text-transform-mode");
     const textColorInput = document.getElementById("text-color");
     const strokeColorInput = document.getElementById("stroke-color");
+    const extraTextListEl = document.getElementById("extra-text-list");
+
     const filterPreset = document.getElementById("filter-preset");
     const deepfryLevel = document.getElementById("deepfry-level");
     const effectVal = document.getElementById("effect-val");
     const watermarkInput = document.getElementById("watermark-text");
     const vignetteCheck = document.getElementById("vignette-check");
     const laserEyesCheck = document.getElementById("laser-eyes-check");
+
+    const customStickerInput = document.getElementById("custom-sticker-input");
     const stickerSizeInput = document.getElementById("sticker-size");
     const stickerSizeVal = document.getElementById("sticker-size-val");
     const selectedStickerBox = document.getElementById("selected-sticker-box");
@@ -1665,9 +1914,20 @@
     const selSizeVal = document.getElementById("sel-size-val");
     const selStickerRot = document.getElementById("sel-sticker-rot");
     const selRotVal = document.getElementById("sel-rot-val");
+
+    const drawModeBtn = document.getElementById("draw-mode-btn");
+    const brushColorInput = document.getElementById("brush-color");
+    const brushSizeInput = document.getElementById("brush-size");
+    const brushSizeVal = document.getElementById("brush-size-val");
+
     const resolutionInfo = document.getElementById("resolution-info");
     const exportInfo = document.getElementById("export-info");
     const exportTemplateLabel = document.getElementById("export-template-label");
+    const exportFormatSelect = document.getElementById("export-format");
+    const exportQualityWrap = document.getElementById("export-quality-wrap");
+    const exportQualityInput = document.getElementById("export-quality");
+    const exportQualityVal = document.getElementById("export-quality-val");
+
     const fullscreenBtn = document.getElementById("fullscreen-btn");
     const fsCloseBtn = document.getElementById("fs-close-btn");
 
@@ -1687,16 +1947,32 @@
       pov: "Kotak caption (POV)",
       tweet: "Postingan",
       chat: "Pesan chat",
-      demotivational: "Poster bingkai"
+      demotivational: "Poster bingkai",
+      "split-v": "2 Panel (Atas-Bawah)",
+      "split-h": "2 Panel (Kiri-Kanan)"
     };
 
     let currentStep = 1;
     let uploadedImage = null;
     let uploadedImageDataUrl = null;
-    let stickers = [];
+    let uploadedImage2 = null;
+    let uploadedImageDataUrl2 = null;
+    let bgStyle = "dark";
+    let imgRotate = 0;
+
+    let stickers = []; // { kind: 'emoji'|'image', emoji?, dataUrl?, img?, x, y, size, rot }
     let selectedStickerIndex = -1;
-    let draggingIndex = -1;
-    let dragOffset = { x: 0, y: 0 };
+
+    let extraTexts = []; // { id, text, x, y, size }
+    let topTextOffset = { x: 0, y: 0 };
+    let bottomTextOffset = { x: 0, y: 0 };
+    let lastMainBoxes = { top: null, bottom: null };
+
+    let drawMode = false;
+    let strokes = []; // { color, size, points: [{x,y}] }
+    let currentStroke = null;
+
+    let dragTarget = null; // { type: 'sticker'|'extra'|'top'|'bottom', index?, ox, oy }
     let aspectRatio = "auto";
     let toastTimer = null;
     let drafts = [];
@@ -1719,6 +1995,10 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
+    function isSplitTemplate() {
+      return templateMode.value === "split-v" || templateMode.value === "split-h";
+    }
+
     // === NAVIGASI TAHAPAN ===
     function goToStep(step) {
       currentStep = step;
@@ -1735,6 +2015,7 @@
       topEditorActions.style.visibility = step === 3 ? "visible" : "hidden";
 
       if (step === 2) {
+        slot2Wrap.classList.toggle("hidden", !isSplitTemplate());
         renderStep2Preview();
       } else if (step === 3) {
         renderMeme();
@@ -1761,6 +2042,7 @@
       document.querySelectorAll(".tpl-card").forEach((c) => {
         c.classList.toggle("selected", c.dataset.tpl === val);
       });
+      slot2Wrap.classList.toggle("hidden", !(val === "split-v" || val === "split-h"));
     }
 
     document.querySelectorAll(".tpl-card").forEach((card) => {
@@ -1799,44 +2081,137 @@
       });
     });
 
+    // Galeri latar bawaan
+    function setBgStyleUI(style) {
+      bgStyle = style;
+      document.querySelectorAll(".bg-swatch").forEach((b) => {
+        b.classList.toggle("active", b.dataset.bg === style);
+      });
+    }
+
+    document.querySelectorAll(".bg-swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        setBgStyleUI(sw.dataset.bg);
+        renderStep2Preview();
+        renderMeme();
+        saveLastState();
+      });
+    });
+
     function getTargetDimensions() {
       if (aspectRatio === "1:1") return { w: 720, h: 720 };
       if (aspectRatio === "9:16") return { w: 540, h: 960 };
       if (aspectRatio === "16:9") return { w: 960, h: 540 };
-      if (uploadedImage) {
+      if (uploadedImage && !isSplitTemplate()) {
+        const rotated = imgRotate === 90 || imgRotate === 270;
+        const iw = rotated ? uploadedImage.height : uploadedImage.width;
+        const ih = rotated ? uploadedImage.width : uploadedImage.height;
         const maxW = 900;
-        const scale = uploadedImage.width > maxW ? maxW / uploadedImage.width : 1;
+        const scale = iw > maxW ? maxW / iw : 1;
         return {
-          w: Math.round(uploadedImage.width * scale),
-          h: Math.round(uploadedImage.height * scale)
+          w: Math.round(iw * scale),
+          h: Math.round(ih * scale)
         };
       }
+      if (templateMode.value === "split-v") return { w: 720, h: 860 };
+      if (templateMode.value === "split-h") return { w: 920, h: 500 };
       return { w: 760, h: 480 };
     }
 
-    function drawImageCover(c, img, destX, destY, targetW, targetH) {
-      const imgRatio = img.width / img.height;
-      const boxRatio = targetW / targetH;
-      let sx = 0, sy = 0, sw = img.width, sh = img.height;
-      if (imgRatio > boxRatio) {
-        sw = img.height * boxRatio;
-        sx = (img.width - sw) / 2;
+    function drawBackgroundStyle(c, w, h, x = 0, y = 0, label = "Latar polos (belum ada gambar)") {
+      c.save();
+      if (bgStyle === "white") {
+        c.fillStyle = "#f4f4f5";
+        c.fillRect(x, y, w, h);
+      } else if (bgStyle === "paper") {
+        c.fillStyle = "#e7e5e4";
+        c.fillRect(x, y, w, h);
+      } else if (bgStyle === "grid") {
+        c.fillStyle = "#18181b";
+        c.fillRect(x, y, w, h);
+        c.strokeStyle = "#27272a";
+        c.lineWidth = 1;
+        const step = 28;
+        c.beginPath();
+        for (let gx = x; gx <= x + w; gx += step) {
+          c.moveTo(gx, y);
+          c.lineTo(gx, y + h);
+        }
+        for (let gy = y; gy <= y + h; gy += step) {
+          c.moveTo(x, gy);
+          c.lineTo(x + w, gy);
+        }
+        c.stroke();
+      } else if (bgStyle === "sunset") {
+        const g = c.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, "#f97316");
+        g.addColorStop(0.5, "#ec4899");
+        g.addColorStop(1, "#6366f1");
+        c.fillStyle = g;
+        c.fillRect(x, y, w, h);
+      } else if (bgStyle === "ocean") {
+        const g = c.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, "#0f172a");
+        g.addColorStop(0.5, "#0284c7");
+        g.addColorStop(1, "#22d3ee");
+        c.fillStyle = g;
+        c.fillRect(x, y, w, h);
       } else {
-        sh = img.width / boxRatio;
-        sy = (img.height - sh) / 2;
+        c.fillStyle = "#1f1f23";
+        c.fillRect(x, y, w, h);
       }
-      c.drawImage(img, sx, sy, sw, sh, destX, destY, targetW, targetH);
-    }
 
-    function drawPlaceholder(c, w, h, x = 0, y = 0) {
-      c.fillStyle = "#1f1f23";
-      c.fillRect(x, y, w, h);
-      if (w > 180) {
-        c.fillStyle = "#71717a";
-        c.font = "500 18px system-ui, sans-serif";
+      if (w > 180 && label) {
+        c.fillStyle = (bgStyle === "white" || bgStyle === "paper") ? "#52525b" : "rgba(244,244,245,0.5)";
+        c.font = "500 17px system-ui, sans-serif";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText("Latar polos (belum ada gambar)", x + w / 2, y + h / 2);
+        c.fillText(label, x + w / 2, y + h / 2);
+      }
+      c.restore();
+    }
+
+    function drawImageCover(c, img, destX, destY, targetW, targetH, opts = {}) {
+      const zoom = opts.zoom || 1;
+      const panX = opts.panX || 0;
+      const panY = opts.panY || 0;
+      const rot = opts.rot || 0;
+
+      c.save();
+      c.beginPath();
+      c.rect(destX, destY, targetW, targetH);
+      c.clip();
+
+      const cx = destX + targetW / 2;
+      const cy = destY + targetH / 2;
+      c.translate(cx, cy);
+      if (rot) c.rotate((rot * Math.PI) / 180);
+
+      const rotated = rot === 90 || rot === 270;
+      const boxW = rotated ? targetH : targetW;
+      const boxH = rotated ? targetW : targetH;
+
+      const scale = Math.max(boxW / img.width, boxH / img.height) * zoom;
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+
+      const ox = (panX / 100) * (boxW * 0.45);
+      const oy = (panY / 100) * (boxH * 0.45);
+
+      c.drawImage(img, -drawW / 2 + ox, -drawH / 2 + oy, drawW, drawH);
+      c.restore();
+    }
+
+    function drawSlotImage(c, img, destX, destY, targetW, targetH, isPrimary = true, placeholderLabel = "") {
+      if (img) {
+        drawImageCover(c, img, destX, destY, targetW, targetH, isPrimary ? {
+          zoom: Number(imgZoomInput.value),
+          panX: Number(imgPanXInput.value),
+          panY: Number(imgPanYInput.value),
+          rot: imgRotate
+        } : {});
+      } else {
+        drawBackgroundStyle(c, targetW, targetH, destX, destY, placeholderLabel);
       }
     }
 
@@ -1844,14 +2219,60 @@
       const { w, h } = getTargetDimensions();
       step2Canvas.width = w;
       step2Canvas.height = h;
-      if (uploadedImage) {
-        drawImageCover(step2Ctx, uploadedImage, 0, 0, w, h);
+      if (templateMode.value === "split-v") {
+        const halfH = Math.floor((h - 6) / 2);
+        step2Ctx.fillStyle = "#09090b";
+        step2Ctx.fillRect(0, 0, w, h);
+        drawSlotImage(step2Ctx, uploadedImage, 0, 0, w, halfH, true, "Panel atas (gambar 1)");
+        drawSlotImage(step2Ctx, uploadedImage2, 0, halfH + 6, w, h - halfH - 6, false, "Panel bawah (gambar 2)");
+      } else if (templateMode.value === "split-h") {
+        const halfW = Math.floor((w - 6) / 2);
+        step2Ctx.fillStyle = "#09090b";
+        step2Ctx.fillRect(0, 0, w, h);
+        drawSlotImage(step2Ctx, uploadedImage, 0, 0, halfW, h, true, "Panel kiri (gambar 1)");
+        drawSlotImage(step2Ctx, uploadedImage2, halfW + 6, 0, w - halfW - 6, h, false, "Panel kanan (gambar 2)");
       } else {
-        drawPlaceholder(step2Ctx, w, h);
+        drawSlotImage(step2Ctx, uploadedImage, 0, 0, w, h, true, "Latar polos (belum ada gambar)");
       }
       step2DimInfo.textContent = `${w} × ${h} px`;
       removeImageBtn.classList.toggle("hidden", !uploadedImage);
+      removeImage2Btn.classList.toggle("hidden", !uploadedImage2);
+      imgZoomVal.textContent = Number(imgZoomInput.value).toFixed(2) + "×";
+      imgPanXVal.textContent = imgPanXInput.value;
+      imgPanYVal.textContent = imgPanYInput.value;
+      imgRotVal.textContent = imgRotate + "°";
     }
+
+    imgZoomInput.addEventListener("input", () => {
+      renderStep2Preview();
+      renderMeme();
+      saveLastState();
+    });
+    imgPanXInput.addEventListener("input", () => {
+      renderStep2Preview();
+      renderMeme();
+      saveLastState();
+    });
+    imgPanYInput.addEventListener("input", () => {
+      renderStep2Preview();
+      renderMeme();
+      saveLastState();
+    });
+    imgRotateBtn.addEventListener("click", () => {
+      imgRotate = (imgRotate + 90) % 360;
+      renderStep2Preview();
+      renderMeme();
+      saveLastState();
+    });
+    imgCropResetBtn.addEventListener("click", () => {
+      imgZoomInput.value = 1;
+      imgPanXInput.value = 0;
+      imgPanYInput.value = 0;
+      imgRotate = 0;
+      renderStep2Preview();
+      renderMeme();
+      saveLastState();
+    });
 
     function formatText(text) {
       const mode = textTransformMode.value;
@@ -1898,9 +2319,28 @@
       ctx.closePath();
     }
 
-    function drawBaseImage(targetW, targetH, destX = 0, destY = 0) {
+    function drawSingleFilteredArea(targetW, targetH, destX, destY) {
       const preset = filterPreset.value;
       const lvl = Number(deepfryLevel.value);
+      const mode = templateMode.value;
+
+      const drawRaw = (targetCtx, w, h, dx, dy) => {
+        if (mode === "split-v") {
+          const halfH = Math.floor((h - 6) / 2);
+          targetCtx.fillStyle = "#09090b";
+          targetCtx.fillRect(dx, dy, w, h);
+          drawSlotImage(targetCtx, uploadedImage, dx, dy, w, halfH, true, "Panel atas");
+          drawSlotImage(targetCtx, uploadedImage2, dx, dy + halfH + 6, w, h - halfH - 6, false, "Panel bawah");
+        } else if (mode === "split-h") {
+          const halfW = Math.floor((w - 6) / 2);
+          targetCtx.fillStyle = "#09090b";
+          targetCtx.fillRect(dx, dy, w, h);
+          drawSlotImage(targetCtx, uploadedImage, dx, dy, halfW, h, true, "Panel kiri");
+          drawSlotImage(targetCtx, uploadedImage2, dx + halfW + 6, dy, w - halfW - 6, h, false, "Panel kanan");
+        } else {
+          drawSlotImage(targetCtx, uploadedImage, dx, dy, w, h, true, "");
+        }
+      };
 
       if (preset === "pixelate") {
         const off = document.createElement("canvas");
@@ -1910,11 +2350,7 @@
         const sh = Math.max(12, Math.round(targetH / block));
         off.width = sw;
         off.height = sh;
-        if (uploadedImage) {
-          drawImageCover(octx, uploadedImage, 0, 0, sw, sh);
-        } else {
-          drawPlaceholder(octx, sw, sh);
-        }
+        drawRaw(octx, sw, sh, 0, 0);
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(off, destX, destY, targetW, targetH);
         ctx.imageSmoothingEnabled = true;
@@ -1933,12 +2369,7 @@
       } else {
         ctx.filter = "none";
       }
-
-      if (uploadedImage) {
-        drawImageCover(ctx, uploadedImage, destX, destY, targetW, targetH);
-      } else {
-        drawPlaceholder(ctx, targetW, targetH, destX, destY);
-      }
+      drawRaw(ctx, targetW, targetH, destX, destY);
       ctx.restore();
 
       if (preset === "panik" || laserEyesCheck.checked) {
@@ -1971,19 +2402,53 @@
         return;
       }
       selectedStickerBox.classList.remove("hidden");
-      selEmojiLabel.textContent = s.emoji;
+      selEmojiLabel.textContent = s.kind === "image" ? "Gambar kustom" : s.emoji;
       selStickerSize.value = s.size;
       selSizeVal.textContent = Math.round(s.size) + "px";
       selStickerRot.value = s.rot || 0;
       selRotVal.textContent = Math.round(s.rot || 0) + "°";
     }
 
+    function renderExtraTextList() {
+      extraTextListEl.innerHTML = "";
+      extraTexts.forEach((et, idx) => {
+        const row = document.createElement("div");
+        row.className = "extra-text-item";
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = et.text;
+        inp.placeholder = `Teks bebas ${idx + 1}`;
+        inp.addEventListener("input", () => {
+          et.text = inp.value;
+          renderMeme();
+          saveLastState();
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn btn-danger btn-sm";
+        del.textContent = "Hapus";
+        del.addEventListener("click", () => {
+          extraTexts.splice(idx, 1);
+          renderExtraTextList();
+          renderMeme();
+          saveLastState();
+        });
+
+        row.append(inp, del);
+        extraTextListEl.appendChild(row);
+      });
+    }
+
     function renderMeme(forExport = false) {
       const mode = templateMode.value;
       const fontSize = Number(fontSizeInput.value);
+      const fontFam = fontFamilySelect.value;
       fontSizeVal.textContent = fontSize + "px";
       effectVal.textContent = deepfryLevel.value + "%";
       stickerSizeVal.textContent = stickerSizeInput.value + "px";
+      brushSizeVal.textContent = brushSizeInput.value + "px";
 
       tweetMeta.classList.toggle("hidden", mode !== "tweet");
       bottomTextGroup.classList.toggle("hidden", mode === "tweet" || mode === "chat");
@@ -1991,10 +2456,11 @@
       const { w: imgW, h: imgH } = getTargetDimensions();
       const topText = formatText(topTextInput.value);
       const bottomText = formatText(bottomTextInput.value);
+      lastMainBoxes = { top: null, bottom: null };
 
       if (mode === "tweet") {
         const bodyFs = Math.max(22, Math.round(fontSize * 0.68));
-        ctx.font = `${bodyFs}px system-ui, sans-serif`;
+        ctx.font = `${bodyFs}px ${fontFam}`;
         const lines = wrapText(topText, imgW - 56);
         const lineStep = Math.round(fontSize * 0.88);
         const headerH = 88 + lines.length * lineStep + 20;
@@ -2039,10 +2505,10 @@
         ctx.fillText(tweetHandle.value || "@ngasal_banget", 78, 48);
 
         ctx.fillStyle = "#09090b";
-        ctx.font = `${bodyFs}px system-ui, sans-serif`;
+        ctx.font = `${bodyFs}px ${fontFam}`;
         lines.forEach((line, i) => ctx.fillText(line, 28, 86 + i * lineStep));
 
-        drawBaseImage(imgW, imgH, 0, headerH);
+        drawSingleFilteredArea(imgW, imgH, 0, headerH);
       } else if (mode === "demotivational") {
         const pad = 44;
         const maxTextW = imgW - 20;
@@ -2064,7 +2530,7 @@
         ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        drawBaseImage(imgW, imgH, pad, pad);
+        drawSingleFilteredArea(imgW, imgH, pad, pad);
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 3;
         ctx.strokeRect(pad - 6, pad - 6, imgW + 12, imgH + 12);
@@ -2090,10 +2556,10 @@
       } else {
         canvas.width = imgW;
         canvas.height = imgH;
-        drawBaseImage(imgW, imgH, 0, 0);
+        drawSingleFilteredArea(imgW, imgH, 0, 0);
 
-        if (mode === "classic") {
-          ctx.font = `900 ${fontSize}px Impact, 'Arial Black', sans-serif`;
+        if (mode === "classic" || mode === "split-v" || mode === "split-h") {
+          ctx.font = `900 ${fontSize}px ${fontFam}`;
           ctx.fillStyle = textColorInput.value;
           ctx.strokeStyle = strokeColorInput.value;
           ctx.lineWidth = Math.max(2, Math.round(fontSize / 9));
@@ -2103,31 +2569,52 @@
           const maxW = canvas.width - 36;
           const lh = fontSize * 1.12;
 
-          ctx.textBaseline = "top";
-          wrapText(topText, maxW).forEach((line, i) => {
-            ctx.strokeText(line, canvas.width / 2, 18 + i * lh);
-            ctx.fillText(line, canvas.width / 2, 18 + i * lh);
-          });
+          if (topText.trim()) {
+            const tLines = wrapText(topText, maxW);
+            const tx = canvas.width / 2 + topTextOffset.x;
+            const ty = 18 + topTextOffset.y;
+            ctx.textBaseline = "top";
+            tLines.forEach((line, i) => {
+              ctx.strokeText(line, tx, ty + i * lh);
+              ctx.fillText(line, tx, ty + i * lh);
+            });
+            lastMainBoxes.top = {
+              x: tx - maxW / 2,
+              y: ty - 6,
+              w: maxW,
+              h: tLines.length * lh + 12
+            };
+          }
 
-          ctx.textBaseline = "bottom";
-          const bLines = wrapText(bottomText, maxW);
-          bLines.forEach((line, i) => {
-            const rev = bLines.length - 1 - i;
-            ctx.strokeText(line, canvas.width / 2, canvas.height - 18 - rev * lh);
-            ctx.fillText(line, canvas.width / 2, canvas.height - 18 - rev * lh);
-          });
+          if (bottomText.trim()) {
+            const bLines = wrapText(bottomText, maxW);
+            const bx = canvas.width / 2 + bottomTextOffset.x;
+            const by = canvas.height - 18 + bottomTextOffset.y;
+            ctx.textBaseline = "bottom";
+            bLines.forEach((line, i) => {
+              const rev = bLines.length - 1 - i;
+              ctx.strokeText(line, bx, by - rev * lh);
+              ctx.fillText(line, bx, by - rev * lh);
+            });
+            lastMainBoxes.bottom = {
+              x: bx - maxW / 2,
+              y: by - bLines.length * lh - 6,
+              w: maxW,
+              h: bLines.length * lh + 12
+            };
+          }
         } else if (mode === "pov") {
-          const drawPill = (txt, centerY) => {
+          const drawPill = (txt, centerY, offset, key) => {
             if (!txt.trim()) return;
             const fs = Math.max(20, Math.round(fontSize * 0.72));
-            ctx.font = `700 ${fs}px system-ui, sans-serif`;
+            ctx.font = `700 ${fs}px ${fontFam}`;
             const lines = wrapText(txt, canvas.width - 80);
             const lh = fs * 1.3;
             const boxH = lines.length * lh + 22;
             const maxLineW = Math.max(...lines.map((l) => ctx.measureText(l).width));
             const boxW = Math.min(canvas.width - 36, maxLineW + 40);
-            const bx = (canvas.width - boxW) / 2;
-            const by = centerY - boxH / 2;
+            const bx = (canvas.width - boxW) / 2 + offset.x;
+            const by = centerY - boxH / 2 + offset.y;
 
             ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
             roundRect(bx, by, boxW, boxH, 10);
@@ -2137,23 +2624,24 @@
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             lines.forEach((line, i) => {
-              ctx.fillText(line, canvas.width / 2, by + 11 + lh / 2 + i * lh);
+              ctx.fillText(line, bx + boxW / 2, by + 11 + lh / 2 + i * lh);
             });
+            lastMainBoxes[key] = { x: bx, y: by, w: boxW, h: boxH };
           };
 
-          drawPill(topText, Math.max(72, canvas.height * 0.14));
-          drawPill(bottomText, canvas.height - Math.max(72, canvas.height * 0.14));
+          drawPill(topText, Math.max(72, canvas.height * 0.14), topTextOffset, "top");
+          drawPill(bottomText, canvas.height - Math.max(72, canvas.height * 0.14), bottomTextOffset, "bottom");
         } else if (mode === "chat") {
           if (topText.trim()) {
             const fs = Math.max(20, Math.round(fontSize * 0.65));
-            ctx.font = `500 ${fs}px system-ui, sans-serif`;
+            ctx.font = `500 ${fs}px ${fontFam}`;
             const lines = wrapText(topText, canvas.width - 100);
             const lh = fs * 1.35;
             const maxLineW = Math.max(...lines.map((l) => ctx.measureText(l).width));
             const boxW = maxLineW + 44;
             const boxH = lines.length * lh + 28;
-            const bx = 26;
-            const by = 26;
+            const bx = 26 + topTextOffset.x;
+            const by = 26 + topTextOffset.y;
 
             ctx.fillStyle = "#005c4b";
             roundRect(bx, by, boxW, boxH, 14);
@@ -2168,9 +2656,45 @@
             ctx.font = "12px system-ui, sans-serif";
             ctx.textAlign = "right";
             ctx.fillText("23:59 ✓✓", bx + boxW - 14, by + boxH - 18);
+            lastMainBoxes.top = { x: bx, y: by, w: boxW, h: boxH };
           }
         }
       }
+
+      // Coretan kuas
+      strokes.forEach((st) => {
+        if (!st.points || st.points.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.size;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x, st.points[0].y);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x, st.points[i].y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Teks tambahan bebas
+      extraTexts.forEach((et) => {
+        const txt = formatText(et.text || "");
+        if (!txt.trim()) return;
+        ctx.save();
+        const fs = et.size || fontSize;
+        ctx.font = `900 ${fs}px ${fontFam}`;
+        ctx.fillStyle = textColorInput.value;
+        ctx.strokeStyle = strokeColorInput.value;
+        ctx.lineWidth = Math.max(2, Math.round(fs / 9));
+        ctx.lineJoin = "round";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.strokeText(txt, et.x, et.y);
+        ctx.fillText(txt, et.x, et.y);
+        ctx.restore();
+      });
 
       const wm = watermarkInput.value.trim();
       if (wm) {
@@ -2186,14 +2710,23 @@
         ctx.restore();
       }
 
+      // Stiker (emoji & gambar kustom)
       stickers.forEach((s, i) => {
         ctx.save();
         ctx.translate(s.x, s.y);
         ctx.rotate(((s.rot || 0) * Math.PI) / 180);
-        ctx.font = `${s.size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(s.emoji, 0, 0);
+
+        if (s.kind === "image" && s.img) {
+          const aspect = s.img.width / (s.img.height || 1);
+          const w = aspect >= 1 ? s.size : s.size * aspect;
+          const h = aspect >= 1 ? s.size / aspect : s.size;
+          ctx.drawImage(s.img, -w / 2, -h / 2, w, h);
+        } else {
+          ctx.font = `${s.size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(s.emoji, 0, 0);
+        }
 
         if (!forExport && i === selectedStickerIndex) {
           ctx.strokeStyle = "#ffffff";
@@ -2226,44 +2759,70 @@
         exportInfo.textContent = `${canvas.width} × ${canvas.height} px · ${ratioText}`;
         exportTemplateLabel.textContent = templateNames[templateMode.value] || templateMode.value;
       });
+      exportQualityWrap.classList.toggle("hidden", exportFormatSelect.value === "image/png");
+      exportQualityVal.textContent = exportQualityInput.value + "%";
     }
 
-    function loadImageFromDataUrl(dataUrl, callback) {
+    exportFormatSelect.addEventListener("change", () => {
+      exportQualityWrap.classList.toggle("hidden", exportFormatSelect.value === "image/png");
+    });
+    exportQualityInput.addEventListener("input", () => {
+      exportQualityVal.textContent = exportQualityInput.value + "%";
+    });
+
+    function loadImageFromDataUrl(dataUrl, callback, slot = 1) {
       if (!dataUrl) {
-        uploadedImage = null;
-        uploadedImageDataUrl = null;
-        fileLabelText.textContent = "Pilih gambar atau seret ke sini";
+        if (slot === 2) {
+          uploadedImage2 = null;
+          uploadedImageDataUrl2 = null;
+          fileLabelText2.textContent = "Pilih gambar 2 (panel kedua)";
+        } else {
+          uploadedImage = null;
+          uploadedImageDataUrl = null;
+          fileLabelText.textContent = "Pilih gambar 1 atau seret ke sini";
+        }
         if (callback) callback();
         return;
       }
       const img = new Image();
       img.onload = () => {
-        uploadedImage = img;
-        uploadedImageDataUrl = dataUrl;
+        if (slot === 2) {
+          uploadedImage2 = img;
+          uploadedImageDataUrl2 = dataUrl;
+        } else {
+          uploadedImage = img;
+          uploadedImageDataUrl = dataUrl;
+        }
         if (callback) callback();
       };
       img.src = dataUrl;
     }
 
-    function loadImageFile(file) {
+    function loadImageFile(file, slot = 1) {
       if (!file || !file.type.startsWith("image/")) {
         showToast("Format file tidak didukung. Gunakan JPG, PNG, atau WebP.");
         return;
       }
-      fileLabelText.textContent = file.name.length > 26 ? file.name.slice(0, 24) + "…" : file.name;
+      const label = file.name ? (file.name.length > 26 ? file.name.slice(0, 24) + "…" : file.name) : "Gambar dari clipboard";
+      if (slot === 2) fileLabelText2.textContent = label;
+      else fileLabelText.textContent = label;
+
       const reader = new FileReader();
       reader.onload = (ev) => {
         loadImageFromDataUrl(ev.target.result, () => {
           renderStep2Preview();
           renderMeme();
-          showToast("Gambar dimuat");
-        });
+          showToast(slot === 2 ? "Gambar 2 dimuat" : "Gambar dimuat");
+        }, slot);
       };
       reader.readAsDataURL(file);
     }
 
     imageInput.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+      if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0], 1);
+    });
+    imageInput2.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0], 2);
     });
 
     removeImageBtn.addEventListener("click", () => {
@@ -2271,11 +2830,19 @@
       loadImageFromDataUrl(null, () => {
         renderStep2Preview();
         renderMeme();
-        showToast("Gambar dihapus");
-      });
+        showToast("Gambar 1 dihapus");
+      }, 1);
+    });
+    removeImage2Btn.addEventListener("click", () => {
+      imageInput2.value = "";
+      loadImageFromDataUrl(null, () => {
+        renderStep2Preview();
+        renderMeme();
+        showToast("Gambar 2 dihapus");
+      }, 2);
     });
 
-    function setupDropTarget(el) {
+    function setupDropTarget(el, slot = 1) {
       ["dragenter", "dragover"].forEach((evt) => {
         el.addEventListener(evt, (e) => {
           e.preventDefault();
@@ -2290,12 +2857,29 @@
       });
       el.addEventListener("drop", (e) => {
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) loadImageFile(file);
+        if (file) loadImageFile(file, slot);
       });
     }
 
-    setupDropTarget(step2Dropzone);
-    setupDropTarget(previewWrap);
+    setupDropTarget(step2Dropzone, 1);
+    setupDropTarget(step2Dropzone2, 2);
+    setupDropTarget(previewWrap, 1);
+
+    // Tempel gambar dari clipboard (Ctrl+V)
+    document.addEventListener("paste", (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith("image/")) {
+          const blob = items[i].getAsFile();
+          if (blob) {
+            loadImageFile(blob, 1);
+            e.preventDefault();
+          }
+          break;
+        }
+      }
+    });
 
     const draftFields = [
       ["top", topTextInput, "value"],
@@ -2303,6 +2887,7 @@
       ["template", templateMode, "value"],
       ["tweetName", tweetName, "value"],
       ["tweetHandle", tweetHandle, "value"],
+      ["fontFamily", fontFamilySelect, "value"],
       ["fontSize", fontSizeInput, "value"],
       ["transform", textTransformMode, "value"],
       ["textColor", textColorInput, "value"],
@@ -2314,10 +2899,42 @@
       ["laserEyes", laserEyesCheck, "checked"]
     ];
 
+    function serializeStickers() {
+      return stickers.map((s) => {
+        const copy = { ...s };
+        delete copy.img;
+        return copy;
+      });
+    }
+
+    function hydrateStickers(arr) {
+      stickers = Array.isArray(arr) ? arr.map((s) => {
+        const copy = { ...s };
+        if (copy.kind === "image" && copy.dataUrl) {
+          const img = new Image();
+          img.onload = () => renderMeme();
+          img.src = copy.dataUrl;
+          copy.img = img;
+        }
+        return copy;
+      }) : [];
+    }
+
     function collectState() {
-      const data = { aspectRatio };
+      const data = {
+        aspectRatio,
+        bgStyle,
+        imgZoom: Number(imgZoomInput.value),
+        imgPanX: Number(imgPanXInput.value),
+        imgPanY: Number(imgPanYInput.value),
+        imgRotate,
+        topTextOffset: { ...topTextOffset },
+        bottomTextOffset: { ...bottomTextOffset },
+        extraTexts: JSON.parse(JSON.stringify(extraTexts)),
+        strokes: JSON.parse(JSON.stringify(strokes))
+      };
       draftFields.forEach(([key, el, prop]) => data[key] = el[prop]);
-      data.stickers = JSON.parse(JSON.stringify(stickers));
+      data.stickers = serializeStickers();
       return data;
     }
 
@@ -2327,7 +2944,17 @@
       });
       syncTemplateCards(templateMode.value);
       setAspectRatioUI(data.aspectRatio || "auto");
-      stickers = Array.isArray(data.stickers) ? JSON.parse(JSON.stringify(data.stickers)) : [];
+      setBgStyleUI(data.bgStyle || "dark");
+      imgZoomInput.value = data.imgZoom || 1;
+      imgPanXInput.value = data.imgPanX || 0;
+      imgPanYInput.value = data.imgPanY || 0;
+      imgRotate = data.imgRotate || 0;
+      topTextOffset = data.topTextOffset ? { ...data.topTextOffset } : { x: 0, y: 0 };
+      bottomTextOffset = data.bottomTextOffset ? { ...data.bottomTextOffset } : { x: 0, y: 0 };
+      extraTexts = Array.isArray(data.extraTexts) ? JSON.parse(JSON.stringify(data.extraTexts)) : [];
+      strokes = Array.isArray(data.strokes) ? JSON.parse(JSON.stringify(data.strokes)) : [];
+      renderExtraTextList();
+      hydrateStickers(data.stickers);
       selectedStickerIndex = -1;
       updateSelectedStickerUI();
     }
@@ -2456,7 +3083,8 @@
         updatedAt: Date.now(),
         state: collectState(),
         thumb: makeThumbnail(),
-        imageDataUrl: uploadedImageDataUrl || null
+        imageDataUrl: uploadedImageDataUrl || null,
+        imageDataUrl2: uploadedImageDataUrl2 || null
       };
     }
 
@@ -2468,6 +3096,7 @@
       drafts.unshift(entry);
       if (!persistDrafts()) {
         entry.imageDataUrl = null;
+        entry.imageDataUrl2 = null;
         if (!persistDrafts()) {
           drafts.shift();
           return;
@@ -2497,6 +3126,7 @@
       drafts[idx] = updated;
       if (!persistDrafts()) {
         updated.imageDataUrl = null;
+        updated.imageDataUrl2 = null;
         if (!persistDrafts()) {
           drafts[idx] = prev;
           return;
@@ -2513,13 +3143,16 @@
       activeDraftId = d.id;
       applyState(d.state);
       loadImageFromDataUrl(d.imageDataUrl, () => {
-        fileLabelText.textContent = d.imageDataUrl ? "Gambar tersimpan" : "Pilih gambar atau seret ke sini";
-        snapshotText();
-        renderDraftList();
-        saveLastState();
-        goToStep(3);
-        showToast(`Membuka "${d.name}"`);
-      });
+        loadImageFromDataUrl(d.imageDataUrl2 || null, () => {
+          fileLabelText.textContent = d.imageDataUrl ? "Gambar tersimpan" : "Pilih gambar 1 atau seret ke sini";
+          fileLabelText2.textContent = d.imageDataUrl2 ? "Gambar 2 tersimpan" : "Pilih gambar 2 (panel kedua)";
+          snapshotText();
+          renderDraftList();
+          saveLastState();
+          goToStep(3);
+          showToast(`Membuka "${d.name}"`);
+        }, 2);
+      }, 1);
     }
 
     function renameDraft(id) {
@@ -2590,6 +3223,27 @@
       snapshotText();
     });
 
+    document.getElementById("reset-text-pos-btn").addEventListener("click", () => {
+      topTextOffset = { x: 0, y: 0 };
+      bottomTextOffset = { x: 0, y: 0 };
+      renderMeme();
+      saveLastState();
+      showToast("Posisi teks dikembalikan");
+    });
+
+    document.getElementById("add-extra-text-btn").addEventListener("click", () => {
+      extraTexts.push({
+        id: `et_${Date.now()}`,
+        text: "Teks bebas",
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        size: Number(fontSizeInput.value)
+      });
+      renderExtraTextList();
+      renderMeme();
+      saveLastState();
+    });
+
     document.querySelectorAll(".chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         watermarkInput.value = btn.dataset.wm;
@@ -2598,10 +3252,11 @@
       });
     });
 
-    // Stiker
+    // Stiker emoji & gambar kustom
     document.querySelectorAll(".sticker-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         stickers.push({
+          kind: "emoji",
           emoji: btn.dataset.emoji,
           x: canvas.width / 2 + (Math.random() * 80 - 40),
           y: canvas.height / 2 + (Math.random() * 80 - 40),
@@ -2613,6 +3268,34 @@
         renderMeme();
         saveLastState();
       });
+    });
+
+    customStickerInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          stickers.push({
+            kind: "image",
+            dataUrl: ev.target.result,
+            img,
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            size: Math.max(100, Number(stickerSizeInput.value)),
+            rot: 0
+          });
+          selectedStickerIndex = stickers.length - 1;
+          updateSelectedStickerUI();
+          renderMeme();
+          saveLastState();
+          showToast("Stiker kustom ditambahkan");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      customStickerInput.value = "";
     });
 
     selStickerSize.addEventListener("input", () => {
@@ -2660,6 +3343,36 @@
       saveLastState();
     });
 
+    // Mode Kuas
+    drawModeBtn.addEventListener("click", () => {
+      drawMode = !drawMode;
+      drawModeBtn.classList.toggle("active", drawMode);
+      drawModeBtn.textContent = drawMode ? "Matikan mode kuas (sedang aktif)" : "Aktifkan mode kuas";
+      canvas.classList.toggle("draw-cursor", drawMode);
+      if (drawMode) {
+        selectedStickerIndex = -1;
+        updateSelectedStickerUI();
+        renderMeme();
+      }
+    });
+
+    brushSizeInput.addEventListener("input", () => {
+      brushSizeVal.textContent = brushSizeInput.value + "px";
+    });
+
+    document.getElementById("undo-draw-btn").addEventListener("click", () => {
+      strokes.pop();
+      renderMeme();
+      saveLastState();
+    });
+
+    document.getElementById("clear-draw-btn").addEventListener("click", () => {
+      strokes = [];
+      renderMeme();
+      saveLastState();
+    });
+
+    // Interaksi kanvas (kuas, stiker, teks bebas, teks utama)
     function getCanvasPos(e) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -2670,37 +3383,99 @@
       };
     }
 
+    function hitBox(pos, box) {
+      return box && pos.x >= box.x && pos.x <= box.x + box.w && pos.y >= box.y && pos.y <= box.y + box.h;
+    }
+
     function startDrag(e) {
       const pos = getCanvasPos(e);
-      let hit = -1;
+
+      if (drawMode) {
+        e.preventDefault();
+        currentStroke = {
+          color: brushColorInput.value,
+          size: Number(brushSizeInput.value),
+          points: [pos]
+        };
+        strokes.push(currentStroke);
+        renderMeme();
+        return;
+      }
+
+      // 1. Stiker
       for (let i = stickers.length - 1; i >= 0; i--) {
         const s = stickers[i];
         if (Math.hypot(pos.x - s.x, pos.y - s.y) <= s.size * 0.68) {
-          hit = i;
-          break;
+          selectedStickerIndex = i;
+          updateSelectedStickerUI();
+          dragTarget = { type: "sticker", index: i, ox: s.x - pos.x, oy: s.y - pos.y };
+          renderMeme();
+          return;
         }
       }
-      selectedStickerIndex = hit;
+
+      selectedStickerIndex = -1;
       updateSelectedStickerUI();
-      if (hit !== -1) {
-        draggingIndex = hit;
-        dragOffset = { x: stickers[hit].x - pos.x, y: stickers[hit].y - pos.y };
+
+      // 2. Teks tambahan bebas
+      for (let i = extraTexts.length - 1; i >= 0; i--) {
+        const et = extraTexts[i];
+        const fs = et.size || Number(fontSizeInput.value);
+        if (Math.abs(pos.x - et.x) <= Math.max(80, et.text.length * fs * 0.35) && Math.abs(pos.y - et.y) <= fs * 0.85) {
+          dragTarget = { type: "extra", index: i, ox: et.x - pos.x, oy: et.y - pos.y };
+          renderMeme();
+          return;
+        }
       }
+
+      // 3. Teks utama atas/bawah
+      if (hitBox(pos, lastMainBoxes.top)) {
+        dragTarget = { type: "top", ox: topTextOffset.x - pos.x, oy: topTextOffset.y - pos.y };
+        renderMeme();
+        return;
+      }
+      if (hitBox(pos, lastMainBoxes.bottom)) {
+        dragTarget = { type: "bottom", ox: bottomTextOffset.x - pos.x, oy: bottomTextOffset.y - pos.y };
+        renderMeme();
+        return;
+      }
+
       renderMeme();
     }
 
     function moveDrag(e) {
-      if (draggingIndex === -1) return;
+      if (drawMode && currentStroke) {
+        e.preventDefault();
+        currentStroke.points.push(getCanvasPos(e));
+        renderMeme();
+        return;
+      }
+      if (!dragTarget) return;
       e.preventDefault();
       const pos = getCanvasPos(e);
-      stickers[draggingIndex].x = pos.x + dragOffset.x;
-      stickers[draggingIndex].y = pos.y + dragOffset.y;
+      if (dragTarget.type === "sticker") {
+        stickers[dragTarget.index].x = pos.x + dragTarget.ox;
+        stickers[dragTarget.index].y = pos.y + dragTarget.oy;
+      } else if (dragTarget.type === "extra") {
+        extraTexts[dragTarget.index].x = pos.x + dragTarget.ox;
+        extraTexts[dragTarget.index].y = pos.y + dragTarget.oy;
+      } else if (dragTarget.type === "top") {
+        topTextOffset.x = pos.x + dragTarget.ox;
+        topTextOffset.y = pos.y + dragTarget.oy;
+      } else if (dragTarget.type === "bottom") {
+        bottomTextOffset.x = pos.x + dragTarget.ox;
+        bottomTextOffset.y = pos.y + dragTarget.oy;
+      }
       renderMeme();
     }
 
     function endDrag() {
-      if (draggingIndex !== -1) {
-        draggingIndex = -1;
+      if (currentStroke) {
+        currentStroke = null;
+        saveLastState();
+      }
+      if (dragTarget) {
+        dragTarget = null;
         saveLastState();
       }
     }
@@ -2728,13 +3503,16 @@
 
     // Export
     document.getElementById("download-hd-btn").addEventListener("click", () => {
+      const mime = exportFormatSelect.value;
+      const ext = mime === "image/jpeg" ? "jpg" : mime === "image/webp" ? "webp" : "png";
+      const quality = Number(exportQualityInput.value) / 100;
       exportWithCleanCanvas(() => {
         const link = document.createElement("a");
-        link.download = `meme-${Date.now()}.png`;
-        link.href = canvas.toDataURL("image/png");
+        link.download = `meme-${Date.now()}.${ext}`;
+        link.href = mime === "image/png" ? canvas.toDataURL(mime) : canvas.toDataURL(mime, quality);
         link.click();
       });
-      showToast("PNG tersimpan");
+      showToast(`${ext.toUpperCase()} tersimpan`);
     });
 
     document.getElementById("download-potato-btn").addEventListener("click", () => {
@@ -2776,7 +3554,7 @@
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
         showToast("Disalin ke clipboard");
       } catch {
-        showToast("Gagal menyalin. Gunakan tombol Simpan PNG.");
+        showToast("Gagal menyalin. Gunakan tombol Simpan Gambar.");
       }
     });
 
@@ -2846,15 +3624,25 @@
       activeDraftId = null;
       uploadedImage = null;
       uploadedImageDataUrl = null;
+      uploadedImage2 = null;
+      uploadedImageDataUrl2 = null;
       imageInput.value = "";
-      fileLabelText.textContent = "Pilih gambar atau seret ke sini";
+      imageInput2.value = "";
+      fileLabelText.textContent = "Pilih gambar 1 atau seret ke sini";
+      fileLabelText2.textContent = "Pilih gambar 2 (panel kedua)";
       templateMode.value = "classic";
       syncTemplateCards("classic");
       setAspectRatioUI("auto");
+      setBgStyleUI("dark");
+      imgZoomInput.value = 1;
+      imgPanXInput.value = 0;
+      imgPanYInput.value = 0;
+      imgRotate = 0;
       tweetName.value = "Warga Netizen";
       tweetHandle.value = "@ngasal_banget";
       topTextInput.value = "";
       bottomTextInput.value = "";
+      fontFamilySelect.value = "Impact, 'Arial Black', sans-serif";
       fontSizeInput.value = 42;
       textTransformMode.value = "normal";
       textColorInput.value = "#ffffff";
@@ -2864,6 +3652,15 @@
       watermarkInput.value = "";
       vignetteCheck.checked = false;
       laserEyesCheck.checked = false;
+      topTextOffset = { x: 0, y: 0 };
+      bottomTextOffset = { x: 0, y: 0 };
+      extraTexts = [];
+      renderExtraTextList();
+      strokes = [];
+      drawMode = false;
+      drawModeBtn.classList.remove("active");
+      drawModeBtn.textContent = "Aktifkan mode kuas";
+      canvas.classList.remove("draw-cursor");
       stickers = [];
       selectedStickerIndex = -1;
       updateSelectedStickerUI();
