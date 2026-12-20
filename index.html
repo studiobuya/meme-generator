@@ -22,7 +22,7 @@
       --danger: #f87171;
       --danger-border: rgba(248, 113, 113, 0.3);
       --danger-soft: rgba(248, 113, 113, 0.12);
-      --radius: 8px;
+      --radius: 10px;
       --radius-sm: 6px;
     }
 
@@ -76,12 +76,81 @@
       font-weight: 600;
       letter-spacing: -0.015em;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .brand .byline {
       font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
+    }
+
+    /* STEPPER */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-pill {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .step-pill .num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .step-pill:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--soft);
+    }
+
+    .step-pill.active {
+      color: var(--text);
+      background: var(--soft);
+      border-color: var(--border-strong);
+    }
+
+    .step-pill.active .num {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .step-pill.done {
+      color: var(--text);
+    }
+
+    .step-pill.done .num {
+      background: var(--soft-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .step-sep {
+      width: 14px;
+      height: 1px;
+      background: var(--border);
     }
 
     .top-actions {
@@ -107,8 +176,8 @@
     }
 
     .btn {
-      height: 34px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 14px;
       background: var(--soft);
       color: var(--text);
       border: 1px solid var(--border);
@@ -128,6 +197,7 @@
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
+      font-weight: 600;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -151,12 +221,255 @@
     }
 
     .btn-sm {
-      height: 28px;
-      padding: 0 9px;
+      height: 30px;
+      padding: 0 10px;
       font-size: 12px;
     }
 
-    /* LAYOUT */
+    /* VIEWS */
+    .step-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .step-view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-header h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .step-header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* STEP 1: TEMPLATE GRID */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 12px;
+    }
+
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .tpl-card:hover {
+      border-color: var(--border-strong);
+      background: var(--soft);
+    }
+
+    .tpl-card.selected {
+      border-color: var(--text);
+      background: var(--soft);
+    }
+
+    .tpl-preview {
+      height: 104px;
+      border-radius: var(--radius-sm);
+      background: var(--stage);
+      border: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tpl-line {
+      height: 7px;
+      border-radius: 3px;
+      background: #e4e4e7;
+    }
+
+    .tpl-line.dim {
+      background: #52525b;
+    }
+
+    .tpl-line.short {
+      width: 60%;
+    }
+
+    .tpl-line.mid {
+      width: 82%;
+    }
+
+    .tpl-box {
+      background: #f4f4f5;
+      border-radius: 4px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tpl-box .tpl-line {
+      background: #18181b;
+      height: 5px;
+    }
+
+    .tpl-chat {
+      background: #005c4b;
+      border-radius: 8px 8px 8px 2px;
+      padding: 7px;
+      width: 78%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tpl-frame {
+      flex: 1;
+      border: 1.5px solid #e4e4e7;
+      border-radius: 2px;
+      background: #27272a;
+      margin-bottom: 6px;
+    }
+
+    .tpl-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tpl-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .home-drafts {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .home-drafts-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .home-drafts-head h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .home-drafts-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .home-draft-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    /* STEP 2: UPLOAD */
+    .upload-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dropzone {
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+      border-color: var(--text);
+      background: var(--soft);
+    }
+
+    .dropzone strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dropzone span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .step2-preview-card {
+      background: var(--stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 260px;
+    }
+
+    .step2-preview-card canvas {
+      max-width: 100%;
+      max-height: 260px;
+      width: auto;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .ratio-section {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    /* STEP 3: EDITOR */
     .workspace {
       flex: 1;
       display: grid;
@@ -164,7 +477,6 @@
       min-height: 0;
     }
 
-    /* SIDEBAR */
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
@@ -174,41 +486,6 @@
       overflow-y: auto;
     }
 
-    .upload-section {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .file-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      background: var(--soft);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .file-label:hover {
-      border-color: var(--text);
-    }
-
-    .file-label span.sub {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    .file-input-hidden {
-      display: none;
-    }
-
-    /* TABS */
     .tabs {
       display: flex;
       border-bottom: 1px solid var(--border);
@@ -225,7 +502,7 @@
       border: none;
       border-bottom: 2px solid transparent;
       border-radius: 0;
-      padding: 10px 10px 9px;
+      padding: 11px 10px 10px;
       font-size: 13px;
       font-weight: 500;
       color: var(--muted);
@@ -250,7 +527,6 @@
       display: block;
     }
 
-    /* FORMS */
     .field {
       margin-bottom: 14px;
     }
@@ -317,7 +593,7 @@
     }
 
     .seg-btn {
-      height: 32px;
+      height: 34px;
       border: none;
       border-right: 1px solid var(--border);
       border-radius: 0;
@@ -375,7 +651,6 @@
       margin: 14px 0;
     }
 
-    /* CHIPS */
     .chip-row {
       display: flex;
       flex-wrap: wrap;
@@ -398,7 +673,6 @@
       background: var(--soft-hover);
     }
 
-    /* STICKERS */
     .sticker-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -456,7 +730,7 @@
       flex-direction: column;
       gap: 6px;
       margin-top: 12px;
-      max-height: 300px;
+      max-height: 280px;
       overflow-y: auto;
     }
 
@@ -521,7 +795,7 @@
       gap: 8px;
     }
 
-    /* STAGE / CANVAS */
+    /* STAGE */
     .stage {
       background-color: var(--stage);
       background-image: radial-gradient(#27272a 1px, transparent 1px);
@@ -530,9 +804,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px 20px;
+      padding: 24px 20px 18px;
       position: relative;
-      min-height: 500px;
+      min-height: 480px;
     }
 
     .stage.drag-over {
@@ -555,10 +829,6 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .stage.fullscreen .stage-bar {
-      color: #a1a1aa;
-    }
-
     .fs-close {
       display: none;
       position: fixed;
@@ -573,16 +843,12 @@
       border-radius: var(--radius-sm);
     }
 
-    .fs-close:hover {
-      background: var(--soft-hover);
-    }
-
     .stage.fullscreen .fs-close {
       display: inline-flex;
       align-items: center;
     }
 
-    canvas {
+    #meme-canvas {
       max-width: 100%;
       max-height: calc(100vh - 150px);
       width: auto;
@@ -595,7 +861,7 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    canvas:active {
+    #meme-canvas:active {
       cursor: grabbing;
     }
 
@@ -613,6 +879,53 @@
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
+    }
+
+    /* STEP 4: EXPORT */
+    .export-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .export-preview {
+      background: var(--stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .export-preview canvas {
+      max-width: 100%;
+      max-height: 60vh;
+      width: auto;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .export-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .export-meta {
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
     }
 
     /* TOAST */
@@ -640,24 +953,44 @@
       transform: translate(-50%, 0);
     }
 
+    .file-input-hidden {
+      display: none;
+    }
+
     .hidden {
       display: none !important;
     }
 
-    /* RESPONSIVE OTOMATIS UNTUK HP / TABLET KECIL */
+    /* RESPONSIVE HP / TABLET */
     @media (max-width: 860px) {
       .topbar {
         height: auto;
         min-height: 52px;
         padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
-      .brand .byline {
-        display: none;
-      }
-
+      .brand .byline,
+      .step-sep,
+      .step-pill .lbl,
       .top-hide-mobile {
         display: none;
+      }
+
+      .step-pill {
+        padding: 0 6px;
+        height: 26px;
+      }
+
+      .step-container {
+        padding: 20px 14px 36px;
+        gap: 18px;
+      }
+
+      .upload-layout,
+      .export-layout {
+        grid-template-columns: 1fr;
       }
 
       .workspace {
@@ -670,7 +1003,7 @@
         padding: 14px 12px 12px;
       }
 
-      canvas {
+      #meme-canvas {
         max-height: 44vh;
       }
 
@@ -701,11 +1034,7 @@
       }
 
       .btn {
-        height: 38px;
-      }
-
-      .btn-sm {
-        height: 32px;
+        height: 40px;
       }
 
       .toast {
@@ -720,263 +1049,447 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>Pabrik Meme</h1>
+      <h1 id="brand-home" title="Kembali ke awal">Pabrik Meme</h1>
       <span class="byline">made by: studiobuya</span>
     </div>
-    <div class="top-actions">
-      <button type="button" class="btn top-hide-mobile" id="undo-text-btn" title="Undo teks (Ctrl+Z)">Undo</button>
-      <button type="button" class="btn top-hide-mobile" id="redo-text-btn" title="Redo teks (Ctrl+Y)">Redo</button>
-      <button type="button" class="btn" id="copy-btn">Salin</button>
-      <button type="button" class="btn btn-primary" id="download-hd-btn">Simpan PNG</button>
+
+    <nav class="stepper" aria-label="Tahapan">
+      <button type="button" class="step-pill active" data-step="1">
+        <span class="num">1</span><span class="lbl">Template</span>
+      </button>
+      <span class="step-sep"></span>
+      <button type="button" class="step-pill" data-step="2">
+        <span class="num">2</span><span class="lbl">Gambar</span>
+      </button>
+      <span class="step-sep"></span>
+      <button type="button" class="step-pill" data-step="3">
+        <span class="num">3</span><span class="lbl">Edit</span>
+      </button>
+      <span class="step-sep"></span>
+      <button type="button" class="step-pill" data-step="4">
+        <span class="num">4</span><span class="lbl">Ekspor</span>
+      </button>
+    </nav>
+
+    <div class="top-actions" id="top-editor-actions">
+      <button type="button" class="btn btn-sm top-hide-mobile" id="undo-text-btn" title="Undo teks (Ctrl+Z)">Undo</button>
+      <button type="button" class="btn btn-sm top-hide-mobile" id="redo-text-btn" title="Redo teks (Ctrl+Y)">Redo</button>
     </div>
   </header>
 
-  <div class="workspace">
-    <aside class="sidebar">
-      <div class="upload-section">
-        <label class="file-label" for="image-input">
-          <span id="file-label-text">Unggah gambar</span>
-          <span class="sub">JPG / PNG / WebP</span>
-        </label>
-        <input class="file-input-hidden" type="file" id="image-input" accept="image/*" />
+  <!-- TAHAP 1: PILIH TEMPLATE -->
+  <section id="step-1" class="step-view active">
+    <div class="step-container">
+      <div class="step-header">
+        <h2>Pilih template</h2>
+        <p>Tentukan format meme yang ingin dibuat, atau buka kembali draft sebelumnya.</p>
       </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="tab-teks">Teks</button>
-        <button type="button" class="tab-btn" data-tab="tab-efek">Efek</button>
-        <button type="button" class="tab-btn" data-tab="tab-stiker">Stiker</button>
-        <button type="button" class="tab-btn" data-tab="tab-draft">Draft</button>
+      <div class="template-grid" id="template-cards">
+        <button type="button" class="tpl-card selected" data-tpl="classic">
+          <div class="tpl-preview">
+            <div class="tpl-line mid" style="margin:0 auto;"></div>
+            <div class="tpl-line short" style="margin:0 auto;"></div>
+          </div>
+          <div>
+            <div class="tpl-title">Klasik</div>
+            <div class="tpl-desc">Teks Impact di bagian atas dan bawah gambar.</div>
+          </div>
+        </button>
+
+        <button type="button" class="tpl-card" data-tpl="pov">
+          <div class="tpl-preview">
+            <div class="tpl-box">
+              <div class="tpl-line mid"></div>
+            </div>
+            <div class="tpl-box">
+              <div class="tpl-line short"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tpl-title">Kotak caption (POV)</div>
+            <div class="tpl-desc">Teks di dalam kotak putih ala video pendek.</div>
+          </div>
+        </button>
+
+        <button type="button" class="tpl-card" data-tpl="tweet">
+          <div class="tpl-preview" style="justify-content:flex-start; gap:7px; background:#f4f4f5;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div style="width:18px; height:18px; border-radius:50%; background:#18181b;"></div>
+              <div style="width:52px; height:6px; border-radius:3px; background:#18181b;"></div>
+            </div>
+            <div style="height:6px; width:90%; border-radius:3px; background:#3f3f46;"></div>
+            <div style="height:6px; width:65%; border-radius:3px; background:#71717a;"></div>
+            <div style="flex:1; border-radius:4px; background:#27272a;"></div>
+          </div>
+          <div>
+            <div class="tpl-title">Postingan</div>
+            <div class="tpl-desc">Format unggahan media sosial dengan nama akun.</div>
+          </div>
+        </button>
+
+        <button type="button" class="tpl-card" data-tpl="chat">
+          <div class="tpl-preview" style="justify-content:flex-start;">
+            <div class="tpl-chat">
+              <div class="tpl-line mid"></div>
+              <div class="tpl-line short"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tpl-title">Pesan chat</div>
+            <div class="tpl-desc">Gelembung pesan di pojok atas gambar.</div>
+          </div>
+        </button>
+
+        <button type="button" class="tpl-card" data-tpl="demotivational">
+          <div class="tpl-preview" style="background:#09090b;">
+            <div class="tpl-frame"></div>
+            <div class="tpl-line short" style="margin:0 auto 4px;"></div>
+            <div class="tpl-line dim mid" style="height:5px; margin:0 auto;"></div>
+          </div>
+          <div>
+            <div class="tpl-title">Poster bingkai</div>
+            <div class="tpl-desc">Bingkai hitam dengan judul di bawah foto.</div>
+          </div>
+        </button>
       </div>
 
-      <!-- TAB: TEKS -->
-      <div id="tab-teks" class="tab-panel active">
-        <div class="field">
-          <label for="template-mode">Template</label>
-          <select id="template-mode">
-            <option value="classic">Klasik (Impact atas-bawah)</option>
-            <option value="pov">Kotak caption (POV)</option>
-            <option value="tweet">Tampilan postingan</option>
-            <option value="chat">Pesan chat</option>
-            <option value="demotivational">Poster bingkai hitam</option>
-          </select>
+      <div id="home-drafts-section" class="home-drafts hidden">
+        <div class="home-drafts-head">
+          <h3>Draft tersimpan</h3>
+          <span id="home-drafts-count">0 draft</span>
         </div>
+        <div class="home-draft-grid" id="home-draft-grid"></div>
+      </div>
 
-        <div class="field">
-          <span class="field-label">Rasio kanvas</span>
-          <div class="segmented">
-            <button type="button" class="seg-btn active" data-ratio="auto">Asli</button>
-            <button type="button" class="seg-btn" data-ratio="1:1">1:1</button>
-            <button type="button" class="seg-btn" data-ratio="9:16">9:16</button>
-            <button type="button" class="seg-btn" data-ratio="16:9">16:9</button>
+      <div class="step-footer">
+        <span class="note" style="margin:0;">Template masih bisa diganti kapan saja di tahap edit.</span>
+        <button type="button" class="btn btn-primary" id="to-step-2-btn">Lanjut ke Gambar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAHAP 2: UNGGAH GAMBAR & RASIO -->
+  <section id="step-2" class="step-view">
+    <div class="step-container">
+      <div class="step-header">
+        <h2>Tambahkan gambar</h2>
+        <p>Unggah foto dari perangkat kamu dan atur rasio kanvas. Langkah ini boleh dilewati jika ingin memakai latar polos.</p>
+      </div>
+
+      <div class="upload-layout">
+        <div>
+          <label class="dropzone" id="step2-dropzone" for="image-input">
+            <strong id="file-label-text">Pilih gambar atau seret ke sini</strong>
+            <span>Mendukung JPG, PNG, dan WebP</span>
+          </label>
+          <input class="file-input-hidden" type="file" id="image-input" accept="image/*" />
+
+          <div class="ratio-section">
+            <div class="field-label" style="margin-bottom:8px;">Rasio kanvas</div>
+            <div class="segmented" id="ratio-seg-step2">
+              <button type="button" class="seg-btn active" data-ratio="auto">Asli</button>
+              <button type="button" class="seg-btn" data-ratio="1:1">1:1</button>
+              <button type="button" class="seg-btn" data-ratio="9:16">9:16</button>
+              <button type="button" class="seg-btn" data-ratio="16:9">16:9</button>
+            </div>
+            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono" id="step2-dim-info" style="color:var(--muted);">760 × 480 px</span>
+              <button type="button" class="btn btn-sm hidden" id="remove-image-btn">Hapus gambar</button>
+            </div>
           </div>
         </div>
 
-        <div id="tweet-meta" class="field grid-2 hidden">
-          <div>
-            <label for="tweet-name">Nama</label>
-            <input type="text" id="tweet-name" value="Warga Netizen" />
-          </div>
-          <div>
-            <label for="tweet-handle">Username</label>
-            <input type="text" id="tweet-handle" value="@ngasal_banget" />
-          </div>
+        <div class="step2-preview-card">
+          <canvas id="step2-canvas" width="760" height="480"></canvas>
+          <span class="note" style="margin:0;">Pratinjau potongan gambar</span>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn" id="back-to-1-btn">Kembali</button>
+        <button type="button" class="btn btn-primary" id="to-step-3-btn">Lanjut ke Editor</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAHAP 3: EDITOR -->
+  <section id="step-3" class="step-view">
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-teks">Teks</button>
+          <button type="button" class="tab-btn" data-tab="tab-efek">Efek</button>
+          <button type="button" class="tab-btn" data-tab="tab-stiker">Stiker</button>
+          <button type="button" class="tab-btn" data-tab="tab-draft">Draft</button>
         </div>
 
-        <div class="field">
-          <label for="top-text">Teks atas</label>
-          <textarea id="top-text" placeholder="Tulis teks pembuka...">POV: Bilang jam 8 mau mulai ngerjain tugas</textarea>
-        </div>
-
-        <div class="field" id="bottom-text-group">
-          <label for="bottom-text">Teks bawah</label>
-          <input type="text" id="bottom-text" value="jam 23.59 masih scroll HP" placeholder="Tulis teks penutup..." />
-        </div>
-
-        <div class="field">
-          <button type="button" class="btn btn-block" id="random-caption-btn">Acak contoh teks</button>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="field grid-2">
-          <div>
-            <label for="font-size">Ukuran huruf <span class="field-val" id="font-size-val">42px</span></label>
-            <input type="range" id="font-size" min="18" max="90" value="42" />
-          </div>
-          <div>
-            <label for="text-transform-mode">Gaya huruf</label>
-            <select id="text-transform-mode">
-              <option value="normal">Normal</option>
-              <option value="upper">Kapital semua</option>
-              <option value="spongebob">Besar-kecil</option>
-              <option value="aesthetic">Spasi lebar</option>
+        <!-- TAB: TEKS -->
+        <div id="tab-teks" class="tab-panel active">
+          <div class="field">
+            <label for="template-mode">Template</label>
+            <select id="template-mode">
+              <option value="classic">Klasik (Impact atas-bawah)</option>
+              <option value="pov">Kotak caption (POV)</option>
+              <option value="tweet">Postingan</option>
+              <option value="chat">Pesan chat</option>
+              <option value="demotivational">Poster bingkai</option>
             </select>
           </div>
-        </div>
 
-        <div class="field grid-2">
-          <div>
-            <label for="text-color">Warna teks</label>
-            <input type="color" id="text-color" value="#ffffff" />
-          </div>
-          <div>
-            <label for="stroke-color">Garis tepi</label>
-            <input type="color" id="stroke-color" value="#000000" />
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB: EFEK -->
-      <div id="tab-efek" class="tab-panel">
-        <div class="field">
-          <label for="filter-preset">Filter gambar</label>
-          <select id="filter-preset">
-            <option value="none">Tanpa filter</option>
-            <option value="deepfry">Deep fry (saturasi &amp; kontras tinggi)</option>
-            <option value="dramatic">Hitam putih</option>
-            <option value="panik">Nuansa merah</option>
-            <option value="pixelate">Piksel kotak (burik)</option>
-            <option value="invert">Invert warna</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="deepfry-level">Intensitas <span class="field-val" id="effect-val">50%</span></label>
-          <input type="range" id="deepfry-level" min="10" max="100" value="50" />
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="field">
-          <label for="watermark-text">Watermark di gambar</label>
-          <input type="text" id="watermark-text" placeholder="Opsional..." value="" />
-          <div class="chip-row">
-            <button type="button" class="chip" data-wm="sumber: trust me bro">trust me bro</button>
-            <button type="button" class="chip" data-wm="kuota sekarat">kuota sekarat</button>
-            <button type="button" class="chip" data-wm="valid no debat">valid no debat</button>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="field">
-          <label class="check-row">
-            <input type="checkbox" id="vignette-check" />
-            Vignette (tepi gelap)
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="laser-eyes-check" />
-            Overlay merah tipis
-          </label>
-        </div>
-      </div>
-
-      <!-- TAB: STIKER -->
-      <div id="tab-stiker" class="tab-panel">
-        <div class="field">
-          <span class="field-label">Pilih stiker</span>
-          <div class="sticker-grid">
-            <button type="button" class="sticker-btn" data-emoji="💀">💀</button>
-            <button type="button" class="sticker-btn" data-emoji="😭">😭</button>
-            <button type="button" class="sticker-btn" data-emoji="🤡">🤡</button>
-            <button type="button" class="sticker-btn" data-emoji="🔥">🔥</button>
-            <button type="button" class="sticker-btn" data-emoji="🗿">🗿</button>
-            <button type="button" class="sticker-btn" data-emoji="👀">👀</button>
-            <button type="button" class="sticker-btn" data-emoji="🫡">🫡</button>
-            <button type="button" class="sticker-btn" data-emoji="📉">📉</button>
-            <button type="button" class="sticker-btn" data-emoji="💯">💯</button>
-            <button type="button" class="sticker-btn" data-emoji="🚫">🚫</button>
-            <button type="button" class="sticker-btn" data-emoji="🧠">🧠</button>
-            <button type="button" class="sticker-btn" data-emoji="💸">💸</button>
-            <button type="button" class="sticker-btn" data-emoji="🚨">🚨</button>
-            <button type="button" class="sticker-btn" data-emoji="🫠">🫠</button>
-            <button type="button" class="sticker-btn" data-emoji="🤨">🤨</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="sticker-size">Ukuran default stiker <span class="field-val" id="sticker-size-val">72px</span></label>
-          <input type="range" id="sticker-size" min="32" max="180" value="72" />
-        </div>
-
-        <div id="selected-sticker-box" class="selected-box hidden">
-          <span class="field-label">Stiker dipilih: <span id="sel-emoji-label"></span></span>
-          <div class="grid-2" style="margin-top:8px;">
+          <div id="tweet-meta" class="field grid-2 hidden">
             <div>
-              <label for="sel-sticker-size">Ukuran <span class="field-val" id="sel-size-val">72px</span></label>
-              <input type="range" id="sel-sticker-size" min="28" max="220" value="72" />
+              <label for="tweet-name">Nama</label>
+              <input type="text" id="tweet-name" value="Warga Netizen" />
             </div>
             <div>
-              <label for="sel-sticker-rot">Rotasi <span class="field-val" id="sel-rot-val">0°</span></label>
-              <input type="range" id="sel-sticker-rot" min="-180" max="180" value="0" />
+              <label for="tweet-handle">Username</label>
+              <input type="text" id="tweet-handle" value="@ngasal_banget" />
             </div>
           </div>
-          <button type="button" class="btn btn-danger btn-sm btn-block" id="del-selected-sticker-btn" style="margin-top:10px;">Hapus stiker ini</button>
+
+          <div class="field">
+            <label for="top-text">Teks atas</label>
+            <textarea id="top-text" placeholder="Tulis teks pembuka...">POV: Bilang jam 8 mau mulai ngerjain tugas</textarea>
+          </div>
+
+          <div class="field" id="bottom-text-group">
+            <label for="bottom-text">Teks bawah</label>
+            <input type="text" id="bottom-text" value="jam 23.59 masih scroll HP" placeholder="Tulis teks penutup..." />
+          </div>
+
+          <div class="field">
+            <button type="button" class="btn btn-block btn-sm" id="random-caption-btn">Acak contoh teks</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field grid-2">
+            <div>
+              <label for="font-size">Ukuran huruf <span class="field-val" id="font-size-val">42px</span></label>
+              <input type="range" id="font-size" min="18" max="90" value="42" />
+            </div>
+            <div>
+              <label for="text-transform-mode">Gaya huruf</label>
+              <select id="text-transform-mode">
+                <option value="normal">Normal</option>
+                <option value="upper">Kapital semua</option>
+                <option value="spongebob">Besar-kecil</option>
+                <option value="aesthetic">Spasi lebar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <label for="text-color">Warna teks</label>
+              <input type="color" id="text-color" value="#ffffff" />
+            </div>
+            <div>
+              <label for="stroke-color">Garis tepi</label>
+              <input type="color" id="stroke-color" value="#000000" />
+            </div>
+          </div>
         </div>
 
-        <div class="grid-2" style="margin-top:12px;">
-          <button type="button" class="btn" id="undo-sticker-btn">Hapus terakhir</button>
-          <button type="button" class="btn" id="clear-sticker-btn">Hapus semua</button>
+        <!-- TAB: EFEK -->
+        <div id="tab-efek" class="tab-panel">
+          <div class="field">
+            <label for="filter-preset">Filter gambar</label>
+            <select id="filter-preset">
+              <option value="none">Tanpa filter</option>
+              <option value="deepfry">Deep fry (saturasi &amp; kontras tinggi)</option>
+              <option value="dramatic">Hitam putih</option>
+              <option value="panik">Nuansa merah</option>
+              <option value="pixelate">Piksel kotak (burik)</option>
+              <option value="invert">Invert warna</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="deepfry-level">Intensitas <span class="field-val" id="effect-val">50%</span></label>
+            <input type="range" id="deepfry-level" min="10" max="100" value="50" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="watermark-text">Watermark di gambar</label>
+            <input type="text" id="watermark-text" placeholder="Opsional..." value="" />
+            <div class="chip-row">
+              <button type="button" class="chip" data-wm="sumber: trust me bro">trust me bro</button>
+              <button type="button" class="chip" data-wm="kuota sekarat">kuota sekarat</button>
+              <button type="button" class="chip" data-wm="valid no debat">valid no debat</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label class="check-row">
+              <input type="checkbox" id="vignette-check" />
+              Vignette (tepi gelap)
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="laser-eyes-check" />
+              Overlay merah tipis
+            </label>
+          </div>
         </div>
-        <p class="note">Ketuk atau klik stiker di kanvas untuk mengubah ukuran dan rotasi, atau seret untuk memindahkan posisi.</p>
+
+        <!-- TAB: STIKER -->
+        <div id="tab-stiker" class="tab-panel">
+          <div class="field">
+            <span class="field-label">Pilih stiker</span>
+            <div class="sticker-grid">
+              <button type="button" class="sticker-btn" data-emoji="💀">💀</button>
+              <button type="button" class="sticker-btn" data-emoji="😭">😭</button>
+              <button type="button" class="sticker-btn" data-emoji="🤡">🤡</button>
+              <button type="button" class="sticker-btn" data-emoji="🔥">🔥</button>
+              <button type="button" class="sticker-btn" data-emoji="🗿">🗿</button>
+              <button type="button" class="sticker-btn" data-emoji="👀">👀</button>
+              <button type="button" class="sticker-btn" data-emoji="🫡">🫡</button>
+              <button type="button" class="sticker-btn" data-emoji="📉">📉</button>
+              <button type="button" class="sticker-btn" data-emoji="💯">💯</button>
+              <button type="button" class="sticker-btn" data-emoji="🚫">🚫</button>
+              <button type="button" class="sticker-btn" data-emoji="🧠">🧠</button>
+              <button type="button" class="sticker-btn" data-emoji="💸">💸</button>
+              <button type="button" class="sticker-btn" data-emoji="🚨">🚨</button>
+              <button type="button" class="sticker-btn" data-emoji="🫠">🫠</button>
+              <button type="button" class="sticker-btn" data-emoji="🤨">🤨</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sticker-size">Ukuran default <span class="field-val" id="sticker-size-val">72px</span></label>
+            <input type="range" id="sticker-size" min="32" max="180" value="72" />
+          </div>
+
+          <div id="selected-sticker-box" class="selected-box hidden">
+            <span class="field-label">Stiker dipilih: <span id="sel-emoji-label"></span></span>
+            <div class="grid-2" style="margin-top:8px;">
+              <div>
+                <label for="sel-sticker-size">Ukuran <span class="field-val" id="sel-size-val">72px</span></label>
+                <input type="range" id="sel-sticker-size" min="28" max="220" value="72" />
+              </div>
+              <div>
+                <label for="sel-sticker-rot">Rotasi <span class="field-val" id="sel-rot-val">0°</span></label>
+                <input type="range" id="sel-sticker-rot" min="-180" max="180" value="0" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm btn-block" id="del-selected-sticker-btn" style="margin-top:10px;">Hapus stiker ini</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <button type="button" class="btn btn-sm" id="undo-sticker-btn">Hapus terakhir</button>
+            <button type="button" class="btn btn-sm" id="clear-sticker-btn">Hapus semua</button>
+          </div>
+          <p class="note">Ketuk atau klik stiker di kanvas untuk mengubah ukuran dan rotasi, atau seret untuk memindahkan.</p>
+        </div>
+
+        <!-- TAB: DRAFT -->
+        <div id="tab-draft" class="tab-panel">
+          <div class="draft-status">
+            <strong id="active-draft-label">Belum disimpan</strong>
+            <span id="draft-count-badge">0 tersimpan</span>
+          </div>
+
+          <div class="field">
+            <label for="draft-name-input">Nama draft (opsional)</label>
+            <input type="text" id="draft-name-input" placeholder="Contoh: Tugas Matematika" />
+          </div>
+
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary btn-sm" id="save-new-draft-btn">Simpan baru</button>
+            <button type="button" class="btn btn-sm" id="update-draft-btn">Perbarui aktif</button>
+          </div>
+
+          <div class="draft-list" id="draft-list"></div>
+
+          <div class="divider"></div>
+          <button type="button" class="btn btn-danger btn-block btn-sm" id="clear-draft-btn">Hapus semua draft</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="grid-2">
+            <button type="button" class="btn" id="back-to-2-btn">Ganti gambar</button>
+            <button type="button" class="btn btn-primary" id="to-step-4-btn">Selesai &amp; Ekspor</button>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-sm" id="fullscreen-btn">Layar penuh</button>
+            <button type="button" class="btn btn-sm" id="reset-btn">Reset kanvas</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="stage" id="preview-wrap">
+        <button type="button" id="fs-close-btn" class="fs-close">Tutup</button>
+        <canvas id="meme-canvas" width="760" height="480"></canvas>
+        <div class="stage-bar">
+          <span class="mono" id="resolution-info">760 × 480 px · Asli</span>
+          <span class="shortcut-hint">Ctrl+Z Undo · Ctrl+Y Redo · Del Hapus stiker</span>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- TAHAP 4: EKSPOR -->
+  <section id="step-4" class="step-view">
+    <div class="step-container">
+      <div class="step-header">
+        <h2>Siap disimpan</h2>
+        <p>Periksa pratinjau akhir di bawah sebelum mengunduh atau membagikan.</p>
       </div>
 
-      <!-- TAB: DRAFT -->
-      <div id="tab-draft" class="tab-panel">
-        <div class="draft-status">
-          <strong id="active-draft-label">Belum disimpan</strong>
-          <span id="draft-count-badge">0 tersimpan</span>
+      <div class="export-layout">
+        <div class="export-preview">
+          <canvas id="export-canvas" width="760" height="480"></canvas>
+          <span class="mono" id="export-info" style="color:var(--muted);">760 × 480 px</span>
         </div>
 
-        <div class="field">
-          <label for="draft-name-input">Nama draft (opsional)</label>
-          <input type="text" id="draft-name-input" placeholder="Contoh: Tugas Matematika" />
-        </div>
+        <div class="export-panel">
+          <div class="export-meta">
+            <span>Format</span>
+            <strong id="export-template-label" style="color:var(--text);">Klasik</strong>
+          </div>
 
-        <div class="grid-2">
-          <button type="button" class="btn btn-primary" id="save-new-draft-btn">Simpan baru</button>
-          <button type="button" class="btn" id="update-draft-btn">Perbarui aktif</button>
-        </div>
+          <button type="button" class="btn btn-primary btn-block" id="download-hd-btn">Simpan PNG (Jernih)</button>
+          <button type="button" class="btn btn-block" id="download-potato-btn">Unduh 144p (Burik)</button>
+          <button type="button" class="btn btn-block" id="copy-btn">Salin ke clipboard</button>
+          <button type="button" class="btn btn-block" id="share-btn">Bagikan</button>
 
-        <div class="draft-list" id="draft-list"></div>
+          <div class="divider"></div>
 
-        <div class="divider"></div>
-        <button type="button" class="btn btn-danger btn-block btn-sm" id="clear-draft-btn">Hapus semua draft</button>
-      </div>
-
-      <!-- FOOTER AKSI -->
-      <div class="sidebar-footer">
-        <div class="grid-2">
-          <button type="button" class="btn" id="download-potato-btn">Unduh 144p</button>
-          <button type="button" class="btn" id="share-btn">Bagikan</button>
-        </div>
-        <div class="grid-2">
-          <button type="button" class="btn" id="fullscreen-btn">Layar penuh</button>
-          <button type="button" class="btn" id="reset-btn">Reset kanvas</button>
+          <button type="button" class="btn btn-block" id="export-save-draft-btn">Simpan sebagai draft</button>
+          <div class="grid-2">
+            <button type="button" class="btn" id="back-to-3-btn">Edit lagi</button>
+            <button type="button" class="btn" id="new-meme-btn">Buat baru</button>
+          </div>
         </div>
       </div>
-    </aside>
-
-    <main class="stage" id="preview-wrap">
-      <button type="button" id="fs-close-btn" class="fs-close">Tutup</button>
-      <canvas id="meme-canvas" width="760" height="520"></canvas>
-      <div class="stage-bar">
-        <span class="mono" id="resolution-info">760 × 520 px · Asli</span>
-        <span class="shortcut-hint">Ctrl+Z Undo · Ctrl+Y Redo · Del Hapus stiker</span>
-      </div>
-    </main>
-  </div>
+    </div>
+  </section>
 
   <div id="meme-toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const canvas = document.getElementById("meme-canvas");
     const ctx = canvas.getContext("2d");
+    const step2Canvas = document.getElementById("step2-canvas");
+    const step2Ctx = step2Canvas.getContext("2d");
+    const exportCanvas = document.getElementById("export-canvas");
+    const exportCtx = exportCanvas.getContext("2d");
+
     const previewWrap = document.getElementById("preview-wrap");
     const toastEl = document.getElementById("meme-toast");
+    const topEditorActions = document.getElementById("top-editor-actions");
 
     const imageInput = document.getElementById("image-input");
     const fileLabelText = document.getElementById("file-label-text");
+    const removeImageBtn = document.getElementById("remove-image-btn");
+    const step2Dropzone = document.getElementById("step2-dropzone");
+    const step2DimInfo = document.getElementById("step2-dim-info");
+
     const templateMode = document.getElementById("template-mode");
     const tweetMeta = document.getElementById("tweet-meta");
     const tweetName = document.getElementById("tweet-name");
@@ -1004,6 +1517,8 @@
     const selStickerRot = document.getElementById("sel-sticker-rot");
     const selRotVal = document.getElementById("sel-rot-val");
     const resolutionInfo = document.getElementById("resolution-info");
+    const exportInfo = document.getElementById("export-info");
+    const exportTemplateLabel = document.getElementById("export-template-label");
     const fullscreenBtn = document.getElementById("fullscreen-btn");
     const fsCloseBtn = document.getElementById("fs-close-btn");
 
@@ -1011,10 +1526,23 @@
     const draftListEl = document.getElementById("draft-list");
     const activeDraftLabel = document.getElementById("active-draft-label");
     const draftCountBadge = document.getElementById("draft-count-badge");
+    const homeDraftsSection = document.getElementById("home-drafts-section");
+    const homeDraftsCount = document.getElementById("home-drafts-count");
+    const homeDraftGrid = document.getElementById("home-draft-grid");
 
     const DRAFTS_KEY = "meme_gen_v2_drafts_list";
     const LAST_STATE_KEY = "meme_gen_v2_draft";
 
+    const templateNames = {
+      classic: "Klasik",
+      pov: "Kotak caption (POV)",
+      tweet: "Postingan",
+      chat: "Pesan chat",
+      demotivational: "Poster bingkai"
+    };
+
+    let currentStep = 1;
+    let maxStepReached = 1;
     let uploadedImage = null;
     let uploadedImageDataUrl = null;
     let stickers = [];
@@ -1043,7 +1571,67 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    // Tabs
+    // === NAVIGASI TAHAPAN ===
+    function goToStep(step) {
+      currentStep = step;
+      if (step > maxStepReached) maxStepReached = step;
+
+      document.querySelectorAll(".step-view").forEach((el) => el.classList.remove("active"));
+      document.getElementById(`step-${step}`).classList.add("active");
+
+      document.querySelectorAll(".step-pill").forEach((pill) => {
+        const s = Number(pill.dataset.step);
+        pill.classList.toggle("active", s === step);
+        pill.classList.toggle("done", s < step);
+      });
+
+      topEditorActions.style.visibility = step === 3 ? "visible" : "hidden";
+
+      if (step === 2) {
+        renderStep2Preview();
+      } else if (step === 3) {
+        renderMeme();
+      } else if (step === 4) {
+        renderExportPreview();
+      }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll(".step-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const target = Number(pill.dataset.step);
+        goToStep(target);
+      });
+    });
+
+    document.getElementById("brand-home").addEventListener("click", () => goToStep(1));
+    document.getElementById("to-step-2-btn").addEventListener("click", () => goToStep(2));
+    document.getElementById("back-to-1-btn").addEventListener("click", () => goToStep(1));
+    document.getElementById("to-step-3-btn").addEventListener("click", () => goToStep(3));
+    document.getElementById("back-to-2-btn").addEventListener("click", () => goToStep(2));
+    document.getElementById("to-step-4-btn").addEventListener("click", () => goToStep(4));
+    document.getElementById("back-to-3-btn").addEventListener("click", () => goToStep(3));
+
+    // Pilih Template di Tahap 1
+    function syncTemplateCards(val) {
+      document.querySelectorAll(".tpl-card").forEach((c) => {
+        c.classList.toggle("selected", c.dataset.tpl === val);
+      });
+    }
+
+    document.querySelectorAll(".tpl-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        templateMode.value = card.dataset.tpl;
+        syncTemplateCards(card.dataset.tpl);
+        saveLastState();
+        renderMeme();
+      });
+    });
+
+    templateMode.addEventListener("change", () => syncTemplateCards(templateMode.value));
+
+    // Tabs Editor (Tahap 3)
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -1064,6 +1652,7 @@
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         setAspectRatioUI(btn.dataset.ratio);
+        renderStep2Preview();
         renderMeme();
         saveLastState();
       });
@@ -1088,7 +1677,6 @@
       const imgRatio = img.width / img.height;
       const boxRatio = targetW / targetH;
       let sx = 0, sy = 0, sw = img.width, sh = img.height;
-
       if (imgRatio > boxRatio) {
         sw = img.height * boxRatio;
         sx = (img.width - sw) / 2;
@@ -1097,6 +1685,31 @@
         sy = (img.height - sh) / 2;
       }
       c.drawImage(img, sx, sy, sw, sh, destX, destY, targetW, targetH);
+    }
+
+    function drawPlaceholder(c, w, h, x = 0, y = 0) {
+      c.fillStyle = "#1f1f23";
+      c.fillRect(x, y, w, h);
+      if (w > 180) {
+        c.fillStyle = "#71717a";
+        c.font = "500 18px system-ui, sans-serif";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText("Latar polos (belum ada gambar)", x + w / 2, y + h / 2);
+      }
+    }
+
+    function renderStep2Preview() {
+      const { w, h } = getTargetDimensions();
+      step2Canvas.width = w;
+      step2Canvas.height = h;
+      if (uploadedImage) {
+        drawImageCover(step2Ctx, uploadedImage, 0, 0, w, h);
+      } else {
+        drawPlaceholder(step2Ctx, w, h);
+      }
+      step2DimInfo.textContent = `${w} × ${h} px`;
+      removeImageBtn.classList.toggle("hidden", !uploadedImage);
     }
 
     function formatText(text) {
@@ -1142,18 +1755,6 @@
       ctx.arcTo(x, y + h, x, y, r);
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
-    }
-
-    function drawPlaceholder(c, w, h, x = 0, y = 0) {
-      c.fillStyle = "#1f1f23";
-      c.fillRect(x, y, w, h);
-      if (w > 180) {
-        c.fillStyle = "#71717a";
-        c.font = "500 18px system-ui, sans-serif";
-        c.textAlign = "center";
-        c.textBaseline = "middle";
-        c.fillText("Belum ada gambar — unggah atau seret ke sini", x + w / 2, y + h / 2);
-      }
     }
 
     function drawBaseImage(targetW, targetH, destX = 0, destY = 0) {
@@ -1475,11 +2076,23 @@
       renderMeme(false);
     }
 
+    function renderExportPreview() {
+      exportWithCleanCanvas(() => {
+        exportCanvas.width = canvas.width;
+        exportCanvas.height = canvas.height;
+        exportCtx.drawImage(canvas, 0, 0);
+        const ratioText = aspectRatio === "auto" ? "Asli" : aspectRatio;
+        exportInfo.textContent = `${canvas.width} × ${canvas.height} px · ${ratioText}`;
+        exportTemplateLabel.textContent = templateNames[templateMode.value] || templateMode.value;
+      });
+    }
+
+    // Upload & Drag-Drop Gambar
     function loadImageFromDataUrl(dataUrl, callback) {
       if (!dataUrl) {
         uploadedImage = null;
         uploadedImageDataUrl = null;
-        fileLabelText.textContent = "Unggah gambar";
+        fileLabelText.textContent = "Pilih gambar atau seret ke sini";
         if (callback) callback();
         return;
       }
@@ -1497,10 +2110,11 @@
         showToast("Format file tidak didukung. Gunakan JPG, PNG, atau WebP.");
         return;
       }
-      fileLabelText.textContent = file.name.length > 22 ? file.name.slice(0, 20) + "…" : file.name;
+      fileLabelText.textContent = file.name.length > 26 ? file.name.slice(0, 24) + "…" : file.name;
       const reader = new FileReader();
       reader.onload = (ev) => {
         loadImageFromDataUrl(ev.target.result, () => {
+          renderStep2Preview();
           renderMeme();
           showToast("Gambar dimuat");
         });
@@ -1512,25 +2126,38 @@
       if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
     });
 
-    ["dragenter", "dragover"].forEach((evt) => {
-      previewWrap.addEventListener(evt, (e) => {
-        e.preventDefault();
-        previewWrap.classList.add("drag-over");
+    removeImageBtn.addEventListener("click", () => {
+      imageInput.value = "";
+      loadImageFromDataUrl(null, () => {
+        renderStep2Preview();
+        renderMeme();
+        showToast("Gambar dihapus");
       });
     });
 
-    ["dragleave", "drop"].forEach((evt) => {
-      previewWrap.addEventListener(evt, (e) => {
-        e.preventDefault();
-        previewWrap.classList.remove("drag-over");
+    function setupDropTarget(el) {
+      ["dragenter", "dragover"].forEach((evt) => {
+        el.addEventListener(evt, (e) => {
+          e.preventDefault();
+          el.classList.add("drag-over");
+        });
       });
-    });
+      ["dragleave", "drop"].forEach((evt) => {
+        el.addEventListener(evt, (e) => {
+          e.preventDefault();
+          el.classList.remove("drag-over");
+        });
+      });
+      el.addEventListener("drop", (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) loadImageFile(file);
+      });
+    }
 
-    previewWrap.addEventListener("drop", (e) => {
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) loadImageFile(file);
-    });
+    setupDropTarget(step2Dropzone);
+    setupDropTarget(previewWrap);
 
+    // State & Draft
     const draftFields = [
       ["top", topTextInput, "value"],
       ["bottom", bottomTextInput, "value"],
@@ -1559,6 +2186,7 @@
       draftFields.forEach(([key, el, prop]) => {
         if (data[key] !== undefined) el[prop] = data[key];
       });
+      syncTemplateCards(templateMode.value);
       setAspectRatioUI(data.aspectRatio || "auto");
       stickers = Array.isArray(data.stickers) ? JSON.parse(JSON.stringify(data.stickers)) : [];
       selectedStickerIndex = -1;
@@ -1627,29 +2255,24 @@
       return new Date(ts).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
     }
 
-    function renderDraftList() {
-      updateActiveBadge();
-      if (drafts.length === 0) {
-        draftListEl.innerHTML = `<p class="note">Belum ada draft yang disimpan.</p>`;
-        return;
-      }
+    function createDraftItemEl(d, showControls = true) {
+      const item = document.createElement("div");
+      item.className = "draft-item" + (d.id === activeDraftId ? " active" : "");
 
-      draftListEl.innerHTML = "";
-      drafts.forEach((d) => {
-        const item = document.createElement("div");
-        item.className = "draft-item" + (d.id === activeDraftId ? " active" : "");
+      const thumb = document.createElement("img");
+      thumb.className = "draft-thumb";
+      thumb.src = d.thumb || "";
+      thumb.alt = d.name;
 
-        const thumb = document.createElement("img");
-        thumb.className = "draft-thumb";
-        thumb.src = d.thumb || "";
-        thumb.alt = d.name;
+      const info = document.createElement("div");
+      info.className = "draft-meta-wrap";
+      info.innerHTML = `<div class="draft-name"></div><div class="draft-sub">${templateNames[d.state.template] || d.state.template} · ${formatTime(d.updatedAt)}</div>`;
+      info.querySelector(".draft-name").textContent = d.name;
+      info.addEventListener("click", () => openDraft(d.id));
 
-        const info = document.createElement("div");
-        info.className = "draft-meta-wrap";
-        info.innerHTML = `<div class="draft-name"></div><div class="draft-sub">${d.state.template} · ${formatTime(d.updatedAt)}</div>`;
-        info.querySelector(".draft-name").textContent = d.name;
-        info.addEventListener("click", () => openDraft(d.id));
+      item.append(thumb, info);
 
+      if (showControls) {
         const btns = document.createElement("div");
         btns.className = "draft-btns";
 
@@ -1666,9 +2289,27 @@
         delBtn.addEventListener("click", () => deleteDraft(d.id));
 
         btns.append(renBtn, delBtn);
-        item.append(thumb, info, btns);
-        draftListEl.appendChild(item);
-      });
+        item.append(btns);
+      }
+      return item;
+    }
+
+    function renderDraftList() {
+      updateActiveBadge();
+
+      // Draft di Tahap 1
+      homeDraftsSection.classList.toggle("hidden", drafts.length === 0);
+      homeDraftsCount.textContent = `${drafts.length} draft`;
+      homeDraftGrid.innerHTML = "";
+      drafts.slice(0, 6).forEach((d) => homeDraftGrid.appendChild(createDraftItemEl(d, false)));
+
+      // Draft di Tahap 3
+      if (drafts.length === 0) {
+        draftListEl.innerHTML = `<p class="note">Belum ada draft yang disimpan.</p>`;
+        return;
+      }
+      draftListEl.innerHTML = "";
+      drafts.forEach((d) => draftListEl.appendChild(createDraftItemEl(d, true)));
     }
 
     function createDraftObject(name, id = null) {
@@ -1735,15 +2376,12 @@
       activeDraftId = d.id;
       applyState(d.state);
       loadImageFromDataUrl(d.imageDataUrl, () => {
-        fileLabelText.textContent = d.imageDataUrl ? "Gambar tersimpan" : "Unggah gambar";
-        renderMeme();
-        saveLastState();
+        fileLabelText.textContent = d.imageDataUrl ? "Gambar tersimpan" : "Pilih gambar atau seret ke sini";
         snapshotText();
         renderDraftList();
+        saveLastState();
+        goToStep(3);
         showToast(`Membuka "${d.name}"`);
-        if (window.innerWidth <= 860) {
-          previewWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
       });
     }
 
@@ -1768,6 +2406,7 @@
 
     document.getElementById("save-new-draft-btn").addEventListener("click", saveNewDraft);
     document.getElementById("update-draft-btn").addEventListener("click", updateActiveDraft);
+    document.getElementById("export-save-draft-btn").addEventListener("click", saveNewDraft);
 
     // Undo / Redo teks
     const historyStack = [];
@@ -2037,6 +2676,8 @@
         setFullscreen(false);
         return;
       }
+      if (currentStep !== 3) return;
+
       if ((e.key === "Delete" || e.key === "Backspace") && !typing && selectedStickerIndex !== -1) {
         e.preventDefault();
         deleteSelectedSticker();
@@ -2064,13 +2705,14 @@
       showToast("Semua draft dihapus");
     });
 
-    document.getElementById("reset-btn").addEventListener("click", () => {
+    function resetAll(backToStart = false) {
       activeDraftId = null;
       uploadedImage = null;
       uploadedImageDataUrl = null;
       imageInput.value = "";
-      fileLabelText.textContent = "Unggah gambar";
+      fileLabelText.textContent = "Pilih gambar atau seret ke sini";
       templateMode.value = "classic";
+      syncTemplateCards("classic");
       setAspectRatioUI("auto");
       tweetName.value = "Warga Netizen";
       tweetHandle.value = "@ngasal_banget";
@@ -2088,18 +2730,25 @@
       stickers = [];
       selectedStickerIndex = -1;
       updateSelectedStickerUI();
+      renderStep2Preview();
       renderMeme();
       saveLastState();
       snapshotText();
       updateActiveBadge();
+      if (backToStart) goToStep(1);
       showToast("Kanvas direset");
-    });
+    }
+
+    document.getElementById("reset-btn").addEventListener("click", () => resetAll(false));
+    document.getElementById("new-meme-btn").addEventListener("click", () => resetAll(true));
 
     // Init
     loadLastState();
     loadDraftsFromStorage();
+    renderStep2Preview();
     renderMeme();
     snapshotText();
+    goToStep(1);
   </script>
 </body>
 </html>
