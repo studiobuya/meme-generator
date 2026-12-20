@@ -48,6 +48,97 @@
       min-height: 100vh;
     }
 
+    body.splash-lock {
+      overflow: hidden;
+    }
+
+    /* SPLASH / WELCOME LOADING */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background-color: var(--stage);
+      background-image: radial-gradient(#27272a 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .splash-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .splash-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .splash-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .splash-bar-wrap {
+      width: 100%;
+      max-width: 240px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.16s linear;
+    }
+
+    .splash-status {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .splash-byline {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: #52525b;
+      white-space: nowrap;
+    }
+
     /* TOP BAR */
     .topbar {
       height: 54px;
@@ -1046,7 +1137,21 @@
     }
   </style>
 </head>
-<body>
+<body class="splash-lock">
+  <!-- LAYAR PEMBUKA / LOADING AWAL -->
+  <div id="splash-screen" class="splash" role="status" aria-live="polite">
+    <div class="splash-card">
+      <div class="splash-eyebrow">Selamat datang di</div>
+      <div class="splash-title">Pabrik Meme</div>
+      <div class="splash-subtitle">Buat meme cepat langsung dari browser</div>
+      <div class="splash-bar-wrap">
+        <div class="splash-bar-fill" id="splash-bar"></div>
+      </div>
+      <div class="splash-status" id="splash-status">Menyiapkan ruang kerja…</div>
+    </div>
+    <div class="splash-byline">made by: studiobuya</div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <h1 id="brand-home" title="Kembali ke awal">Pabrik Meme</h1>
@@ -1473,6 +1578,50 @@
   <div id="meme-toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // === SPLASH / LOADING AWAL ===
+    const splashEl = document.getElementById("splash-screen");
+    const splashBar = document.getElementById("splash-bar");
+    const splashStatus = document.getElementById("splash-status");
+    let splashFinished = false;
+    let splashTimer = null;
+
+    function finishSplash() {
+      if (splashFinished) return;
+      splashFinished = true;
+      clearInterval(splashTimer);
+      splashBar.style.width = "100%";
+      splashStatus.textContent = "Siap digunakan!";
+      setTimeout(() => {
+        splashEl.classList.add("hide");
+        document.body.classList.remove("splash-lock");
+      }, 180);
+    }
+
+    function runSplash() {
+      let progress = 0;
+      const messages = [
+        [0, "Menyiapkan ruang kerja…"],
+        [35, "Memuat template & filter…"],
+        [70, "Memeriksa draft tersimpan…"],
+        [95, "Hampir selesai…"]
+      ];
+      splashTimer = setInterval(() => {
+        progress += 6 + Math.random() * 8;
+        if (progress >= 100) {
+          finishSplash();
+          return;
+        }
+        splashBar.style.width = Math.min(progress, 99) + "%";
+        for (let i = messages.length - 1; i >= 0; i--) {
+          if (progress >= messages[i][0]) {
+            splashStatus.textContent = messages[i][1];
+            break;
+          }
+        }
+      }, 130);
+    }
+
+    // === REFERENSI ELEMEN ===
     const canvas = document.getElementById("meme-canvas");
     const ctx = canvas.getContext("2d");
     const step2Canvas = document.getElementById("step2-canvas");
@@ -1542,7 +1691,6 @@
     };
 
     let currentStep = 1;
-    let maxStepReached = 1;
     let uploadedImage = null;
     let uploadedImageDataUrl = null;
     let stickers = [];
@@ -1574,7 +1722,6 @@
     // === NAVIGASI TAHAPAN ===
     function goToStep(step) {
       currentStep = step;
-      if (step > maxStepReached) maxStepReached = step;
 
       document.querySelectorAll(".step-view").forEach((el) => el.classList.remove("active"));
       document.getElementById(`step-${step}`).classList.add("active");
@@ -1599,10 +1746,7 @@
     }
 
     document.querySelectorAll(".step-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const target = Number(pill.dataset.step);
-        goToStep(target);
-      });
+      pill.addEventListener("click", () => goToStep(Number(pill.dataset.step)));
     });
 
     document.getElementById("brand-home").addEventListener("click", () => goToStep(1));
@@ -1613,7 +1757,6 @@
     document.getElementById("to-step-4-btn").addEventListener("click", () => goToStep(4));
     document.getElementById("back-to-3-btn").addEventListener("click", () => goToStep(3));
 
-    // Pilih Template di Tahap 1
     function syncTemplateCards(val) {
       document.querySelectorAll(".tpl-card").forEach((c) => {
         c.classList.toggle("selected", c.dataset.tpl === val);
@@ -1631,7 +1774,6 @@
 
     templateMode.addEventListener("change", () => syncTemplateCards(templateMode.value));
 
-    // Tabs Editor (Tahap 3)
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -1641,7 +1783,6 @@
       });
     });
 
-    // Rasio
     function setAspectRatioUI(ratio) {
       aspectRatio = ratio;
       document.querySelectorAll(".seg-btn").forEach((b) => {
@@ -2087,7 +2228,6 @@
       });
     }
 
-    // Upload & Drag-Drop Gambar
     function loadImageFromDataUrl(dataUrl, callback) {
       if (!dataUrl) {
         uploadedImage = null;
@@ -2157,7 +2297,6 @@
     setupDropTarget(step2Dropzone);
     setupDropTarget(previewWrap);
 
-    // State & Draft
     const draftFields = [
       ["top", topTextInput, "value"],
       ["bottom", bottomTextInput, "value"],
@@ -2297,13 +2436,11 @@
     function renderDraftList() {
       updateActiveBadge();
 
-      // Draft di Tahap 1
       homeDraftsSection.classList.toggle("hidden", drafts.length === 0);
       homeDraftsCount.textContent = `${drafts.length} draft`;
       homeDraftGrid.innerHTML = "";
       drafts.slice(0, 6).forEach((d) => homeDraftGrid.appendChild(createDraftItemEl(d, false)));
 
-      // Draft di Tahap 3
       if (drafts.length === 0) {
         draftListEl.innerHTML = `<p class="note">Belum ada draft yang disimpan.</p>`;
         return;
@@ -2749,6 +2886,7 @@
     renderMeme();
     snapshotText();
     goToStep(1);
+    runSplash();
   </script>
 </body>
 </html>
