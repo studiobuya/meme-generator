@@ -1,49 +1,29 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pabrik Meme Receh v3.1</title>
+  <title>Pabrik Meme</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-glow: radial-gradient(circle at 20% 0%, #172554 0%, transparent 45%),
-                 radial-gradient(circle at 80% 10%, #3b0764 0%, transparent 40%);
-      --card: rgba(20, 29, 47, 0.88);
-      --input-bg: #090f1d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --fun: #f472b6;
-      --success: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.18);
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
-    }
-
-    html[data-theme="neon"] {
-      --bg: #05010a;
-      --bg-glow: radial-gradient(circle at 15% 0%, rgba(236, 72, 153, 0.35) 0%, transparent 45%),
-                 radial-gradient(circle at 85% 5%, rgba(34, 211, 238, 0.28) 0%, transparent 40%);
-      --card: rgba(17, 7, 29, 0.88);
-      --input-bg: #0c0416;
-      --accent: #22d3ee;
-      --accent-soft: rgba(34, 211, 238, 0.16);
-      --fun: #ff3cac;
-      --border: rgba(236, 72, 153, 0.32);
-    }
-
-    html[data-theme="warnet"] {
-      --bg: #0b140d;
-      --bg-glow: radial-gradient(circle at 50% 0%, #14361d 0%, transparent 50%);
-      --card: rgba(14, 28, 18, 0.92);
-      --input-bg: #071109;
-      --accent: #4ade80;
-      --accent-soft: rgba(74, 222, 128, 0.14);
-      --fun: #facc15;
-      --border: rgba(74, 222, 128, 0.28);
+      color-scheme: dark;
+      --bg: #121214;
+      --surface: #18181b;
+      --stage: #0d0d0f;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #f4f4f5;
+      --accent-hover: #e4e4e7;
+      --accent-text: #18181b;
+      --soft: #222226;
+      --soft-hover: #2c2c31;
+      --danger: #f87171;
+      --danger-border: rgba(248, 113, 113, 0.3);
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --radius: 8px;
+      --radius-sm: 6px;
     }
 
     * {
@@ -53,239 +33,317 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-glow);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 18px 16px max(40px, env(safe-area-inset-bottom));
-      transition: background-color 0.25s ease;
-    }
-
-    .app {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    header {
+      font-size: 14px;
+      line-height: 1.45;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      height: 54px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-      padding: 14px 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      backdrop-filter: blur(12px);
-      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand h1 {
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, var(--accent), var(--fun));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .brand p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-toggle {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .pill-toggle:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      backdrop-filter: blur(12px);
-      box-shadow: var(--shadow);
-    }
-
-    .active-draft-pill {
-      font-size: 0.76rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .active-draft-pill span {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 16px;
-      background: var(--input-bg);
-      padding: 5px;
-      border-radius: 11px;
+    .brand .byline {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* BUTTONS */
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      height: 34px;
+      padding: 0 12px;
+      background: var(--soft);
+      color: var(--text);
       border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--soft-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: transparent;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 12px;
+    }
+
+    /* LAYOUT */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 0;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .upload-section {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .file-label:hover {
+      border-color: var(--text);
+    }
+
+    .file-label span.sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      gap: 4px;
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     .tab-btn {
-      padding: 8px 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
       background: transparent;
-      color: var(--muted);
       border: none;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 10px 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: #041520;
+      color: var(--text);
+      border-bottom-color: var(--text);
     }
 
-    .tab-content {
+    .tab-panel {
       display: none;
-      animation: fadeTab 0.18s ease;
+      padding: 16px;
+      flex: 1;
     }
 
-    .tab-content.active {
+    .tab-panel.active {
       display: block;
     }
 
-    @keyframes fadeTab {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* FORMS */
+    .field {
+      margin-bottom: 14px;
     }
 
-    .control-group {
-      margin-bottom: 13px;
+    .field:last-child {
+      margin-bottom: 0;
     }
 
-    label {
-      display: block;
-      font-size: 0.78rem;
+    .field label,
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+      font-size: 11px;
     }
 
     input[type="text"],
     select,
     textarea {
       width: 100%;
-      padding: 9px 11px;
-      background: var(--input-bg);
+      padding: 8px 10px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 13px;
       font-family: inherit;
-      transition: border-color 0.15s ease;
     }
 
     textarea {
       resize: vertical;
-      min-height: 60px;
+      min-height: 68px;
     }
 
     input[type="text"]:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--border-strong);
     }
 
-    input[type="file"] {
-      width: 100%;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--input-bg);
-      border: 1px dashed var(--border);
-      border-radius: 9px;
-      padding: 8px;
-      cursor: pointer;
-    }
-
-    .row {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .ratio-row {
+    .segmented {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .ratio-btn {
-      padding: 7px 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--input-bg);
-      color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg);
     }
 
-    .ratio-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
+    .seg-btn {
+      height: 32px;
+      border: none;
+      border-right: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn.active {
+      background: var(--soft-hover);
+      color: var(--text);
+      font-weight: 600;
     }
 
     input[type="color"] {
       width: 100%;
-      height: 36px;
-      background: var(--input-bg);
+      height: 34px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px;
+      border-radius: var(--radius-sm);
+      padding: 3px;
       cursor: pointer;
     }
 
@@ -295,728 +353,621 @@
       cursor: pointer;
     }
 
-    .checkbox-row {
+    .check-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
+      font-size: 13px;
       color: var(--text);
       cursor: pointer;
-      margin-bottom: 6px;
+      padding: 4px 0;
     }
 
-    .checkbox-row input {
+    .check-row input {
       width: 15px;
       height: 15px;
       accent-color: var(--accent);
     }
 
-    .sticker-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 6px;
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
     }
 
-    .sticker-btn {
-      font-size: 1.4rem;
-      padding: 8px 4px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-
-    .sticker-btn:hover {
-      transform: scale(1.12);
-      border-color: var(--accent);
-    }
-
-    .selected-sticker-box {
-      background: var(--input-bg);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 10px;
-    }
-
+    /* CHIPS */
     .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    .chip-btn {
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
+    .chip {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 12px;
+      background: var(--soft);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      cursor: pointer;
     }
 
-    .chip-btn:hover {
-      border-color: var(--accent);
+    .chip:hover {
+      border-color: var(--border-strong);
+      background: var(--soft-hover);
     }
 
-    .draft-list {
+    /* STICKERS */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .sticker-btn {
+      height: 44px;
+      font-size: 22px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .sticker-btn:hover {
+      background: var(--soft-hover);
+      border-color: var(--border-strong);
+    }
+
+    .selected-box {
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    /* DRAFTS */
+    .draft-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
-      max-height: 290px;
-      overflow-y: auto;
-      padding-right: 4px;
-      margin-top: 10px;
     }
 
-    .draft-card {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .draft-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .draft-thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 6px;
-      object-fit: cover;
-      background: #020617;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .draft-info {
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
-
-    .draft-title {
-      font-size: 0.85rem;
-      font-weight: 700;
+    .draft-status strong {
       color: var(--text);
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .draft-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
+    .draft-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 300px;
+      overflow-y: auto;
     }
 
-    .draft-actions {
+    .draft-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+
+    .draft-item.active {
+      border-color: var(--border-strong);
+      background: var(--soft);
+    }
+
+    .draft-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: var(--stage);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .draft-meta-wrap {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .draft-name {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .draft-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .draft-btns {
       display: flex;
       gap: 4px;
       flex-shrink: 0;
     }
 
-    .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .icon-btn.del:hover {
-      border-color: var(--danger);
-      background: rgba(239, 68, 68, 0.22);
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 16px;
       border-top: 1px solid var(--border);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
-    button.action-btn {
-      width: 100%;
-      padding: 10px 8px;
-      border: none;
-      border-radius: 9px;
-      font-size: 0.81rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, filter 0.15s ease, border-color 0.15s ease;
-    }
-
-    button.action-btn:hover {
-      filter: brightness(1.08);
-    }
-
-    button.action-btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-fun { background: var(--fun); color: #3b0724; }
-    .btn-download { background: var(--success); color: #052e16; }
-    .btn-potato { background: var(--warn); color: #451a03; }
-    .btn-copy {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent) !important;
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border) !important;
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border) !important;
-    }
-
-    .preview-wrap {
+    /* STAGE / CANVAS */
+    .stage {
+      background-color: var(--stage);
+      background-image: radial-gradient(#27272a 1px, transparent 1px);
+      background-size: 16px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 520px;
+      padding: 28px 24px 20px;
       position: relative;
-      transition: background 0.2s ease;
+      min-height: 500px;
     }
 
-    .preview-wrap.drag-over {
-      outline: 3px dashed var(--accent);
-      outline-offset: -8px;
-      background: var(--accent-soft);
+    .stage.drag-over {
+      outline: 2px dashed var(--muted);
+      outline-offset: -10px;
+      background-color: #16161a;
     }
 
-    .preview-wrap.fullscreen-mode {
+    .stage.fullscreen {
       position: fixed;
       inset: 0;
-      z-index: 9000;
-      border-radius: 0;
-      background: rgba(2, 6, 23, 0.96);
+      z-index: 900;
       padding: 24px;
+      background: #09090b;
+      background-image: none;
     }
 
-    .preview-wrap.fullscreen-mode canvas {
-      max-height: 85vh;
+    .stage.fullscreen canvas {
+      max-height: 86vh;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .fs-close-btn {
+    .stage.fullscreen .stage-bar {
+      color: #a1a1aa;
+    }
+
+    .fs-close {
       display: none;
       position: fixed;
-      top: 18px;
-      right: 22px;
-      z-index: 9500;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(15, 23, 42, 0.92);
-      color: #f8fafc;
-      font-size: 24px;
-      font-weight: 700;
-      cursor: pointer;
+      top: 16px;
+      right: 16px;
+      z-index: 910;
+      height: 36px;
+      padding: 0 14px;
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .fs-close:hover {
+      background: var(--soft-hover);
+    }
+
+    .stage.fullscreen .fs-close {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .fs-close-btn:hover {
-      background: var(--danger);
-      border-color: var(--danger);
-      transform: scale(1.08);
-    }
-
-    .preview-wrap.fullscreen-mode .fs-close-btn {
-      display: flex;
     }
 
     canvas {
       max-width: 100%;
+      max-height: calc(100vh - 150px);
+      width: auto;
       height: auto;
-      border-radius: 12px;
+      background: #18181b;
       border: 1px solid var(--border);
-      background: #020617;
+      border-radius: 4px;
       cursor: grab;
       touch-action: none;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     canvas:active {
       cursor: grabbing;
     }
 
-    .hint {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .shortcut-bar {
+    .stage-bar {
       margin-top: 12px;
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      font-size: 0.72rem;
+      gap: 14px;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .studio-watermark {
-      margin-top: 28px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: lowercase;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      opacity: 0.78;
-      user-select: none;
-      transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
     }
 
-    .studio-watermark:hover {
-      opacity: 1;
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .mobile-watermark-footer {
-      display: none;
-      justify-content: center;
-      margin-top: 16px;
-    }
-
-    kbd {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-bottom-width: 2px;
-      border-radius: 5px;
-      padding: 2px 6px;
-      font-family: ui-monospace, monospace;
-      color: var(--text);
-      font-size: 0.7rem;
-    }
-
-    .meme-toast {
+    /* TOAST */
+    .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: #f4f4f5;
+      color: #18181b;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
       opacity: 0;
-      transform: translateY(12px);
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 9999;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 1000;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .meme-toast.show {
+    .toast.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate(-50%, 0);
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* === PENYESUAIAN OTOMATIS SAAT DIBUKA DI HP === */
-    html[data-device="mobile"] body {
-      padding: 10px 10px max(28px, env(safe-area-inset-bottom));
-    }
+    /* RESPONSIVE OTOMATIS UNTUK HP / TABLET KECIL */
+    @media (max-width: 860px) {
+      .topbar {
+        height: auto;
+        min-height: 52px;
+        padding: 10px 12px;
+      }
 
-    html[data-device="mobile"] header {
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
+      .brand .byline {
+        display: none;
+      }
 
-    html[data-device="mobile"] .brand h1 {
-      font-size: 1.28rem;
-    }
+      .top-hide-mobile {
+        display: none;
+      }
 
-    html[data-device="mobile"] .brand p {
-      font-size: 0.78rem;
-    }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
 
-    html[data-device="mobile"] .header-tools {
-      width: 100%;
-    }
+      .stage {
+        order: -1;
+        min-height: auto;
+        padding: 14px 12px 12px;
+      }
 
-    html[data-device="mobile"] .pill-toggle {
-      font-size: 0.72rem;
-      padding: 6px 10px;
-    }
+      canvas {
+        max-height: 44vh;
+      }
 
-    html[data-device="mobile"] .workspace {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+      .stage-bar .shortcut-hint {
+        display: none;
+      }
 
-    html[data-device="mobile"] .preview-wrap {
-      order: -1;
-      min-height: auto;
-      padding: 12px;
-    }
+      .sidebar {
+        border-right: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
 
-    html[data-device="mobile"] .preview-wrap canvas {
-      max-height: 46vh;
-      width: auto;
-    }
+      .tabs {
+        position: static;
+      }
 
-    html[data-device="mobile"] .preview-wrap.fullscreen-mode canvas {
-      max-height: 82vh;
-    }
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+      }
 
-    html[data-device="mobile"] .panel {
-      padding: 14px;
-    }
+      input[type="text"],
+      select,
+      textarea {
+        font-size: 16px;
+        padding: 9px 11px;
+      }
 
-    html[data-device="mobile"] .shortcut-bar {
-      display: none;
-    }
+      .btn {
+        height: 38px;
+      }
 
-    html[data-device="mobile"] .preview-wrap .studio-watermark {
-      display: none;
-    }
+      .btn-sm {
+        height: 32px;
+      }
 
-    html[data-device="mobile"] .mobile-watermark-footer {
-      display: flex;
-    }
-
-    html[data-device="mobile"] input[type="text"],
-    html[data-device="mobile"] select,
-    html[data-device="mobile"] textarea {
-      font-size: 16px; /* Cegah auto-zoom di iOS */
-      padding: 10px 12px;
-    }
-
-    html[data-device="mobile"] button.action-btn {
-      min-height: 42px;
-      font-size: 0.8rem;
-    }
-
-    html[data-device="mobile"] .tab-btn {
-      padding: 10px 4px;
-      font-size: 0.72rem;
-    }
-
-    html[data-device="mobile"] .icon-btn {
-      width: 34px;
-      height: 34px;
-    }
-
-    html[data-device="mobile"] .meme-toast {
-      left: 12px;
-      right: 12px;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      text-align: center;
-      font-size: 0.82rem;
+      .toast {
+        bottom: max(14px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - 24px);
+        white-space: normal;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>Pabrik Meme Receh v3.1 ✨</h1>
-        <p>Multi-draft, efek suara, rasio medsos, &amp; stiker putar — otomatis pas di semua layar.</p>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Pabrik Meme</h1>
+      <span class="byline">made by: studiobuya</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn top-hide-mobile" id="undo-text-btn" title="Undo teks (Ctrl+Z)">Undo</button>
+      <button type="button" class="btn top-hide-mobile" id="redo-text-btn" title="Redo teks (Ctrl+Y)">Redo</button>
+      <button type="button" class="btn" id="copy-btn">Salin</button>
+      <button type="button" class="btn btn-primary" id="download-hd-btn">Simpan PNG</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="upload-section">
+        <label class="file-label" for="image-input">
+          <span id="file-label-text">Unggah gambar</span>
+          <span class="sub">JPG / PNG / WebP</span>
+        </label>
+        <input class="file-input-hidden" type="file" id="image-input" accept="image/*" />
       </div>
-      <div class="header-tools">
-        <button type="button" class="pill-toggle" id="sfx-toggle-btn">🔊 SFX: ON</button>
-        <button type="button" class="pill-toggle" id="theme-toggle-btn">🎨 Tema: Malam</button>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="tab-teks">Teks</button>
+        <button type="button" class="tab-btn" data-tab="tab-efek">Efek</button>
+        <button type="button" class="tab-btn" data-tab="tab-stiker">Stiker</button>
+        <button type="button" class="tab-btn" data-tab="tab-draft">Draft</button>
       </div>
-    </header>
 
-    <div class="workspace">
-      <!-- Panel Kontrol -->
-      <aside class="panel">
-        <div class="active-draft-pill">
-          <span id="active-draft-label">Draft aktif: Belum disimpen</span>
-          <strong id="draft-count-badge">0 Draft</strong>
+      <!-- TAB: TEKS -->
+      <div id="tab-teks" class="tab-panel active">
+        <div class="field">
+          <label for="template-mode">Template</label>
+          <select id="template-mode">
+            <option value="classic">Klasik (Impact atas-bawah)</option>
+            <option value="pov">Kotak caption (POV)</option>
+            <option value="tweet">Tampilan postingan</option>
+            <option value="chat">Pesan chat</option>
+            <option value="demotivational">Poster bingkai hitam</option>
+          </select>
         </div>
 
-        <div class="control-group">
-          <label for="image-input">Setor Foto Korban (upload dari galeri / folder)</label>
-          <input type="file" id="image-input" accept="image/*" />
+        <div class="field">
+          <span class="field-label">Rasio kanvas</span>
+          <div class="segmented">
+            <button type="button" class="seg-btn active" data-ratio="auto">Asli</button>
+            <button type="button" class="seg-btn" data-ratio="1:1">1:1</button>
+            <button type="button" class="seg-btn" data-ratio="9:16">9:16</button>
+            <button type="button" class="seg-btn" data-ratio="16:9">16:9</button>
+          </div>
         </div>
 
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="tab-teks">Curhatan</button>
-          <button type="button" class="tab-btn" data-tab="tab-efek">Gosong</button>
-          <button type="button" class="tab-btn" data-tab="tab-stiker">Tempelan</button>
-          <button type="button" class="tab-btn" data-tab="tab-draft">Draft 📁</button>
+        <div id="tweet-meta" class="field grid-2 hidden">
+          <div>
+            <label for="tweet-name">Nama</label>
+            <input type="text" id="tweet-name" value="Warga Netizen" />
+          </div>
+          <div>
+            <label for="tweet-handle">Username</label>
+            <input type="text" id="tweet-handle" value="@ngasal_banget" />
+          </div>
         </div>
 
-        <!-- TAB 1: TEKS & GAYA -->
-        <div id="tab-teks" class="tab-content active">
-          <div class="control-group">
-            <label for="template-mode">Pilih Gaya Komedi</label>
-            <select id="template-mode">
-              <option value="classic">Klasik (Impact Atas-Bawah, era warnet)</option>
-              <option value="pov">POV / Kotak Caption TikTok</option>
-              <option value="tweet">Fake Posting (Centang Biru Jalur Dalam)</option>
-              <option value="chat">Bubble Chat WA (Centang Dua Biru)</option>
-              <option value="demotivational">Poster Dramatis (Vibes Ending Sedih)</option>
+        <div class="field">
+          <label for="top-text">Teks atas</label>
+          <textarea id="top-text" placeholder="Tulis teks pembuka...">POV: Bilang jam 8 mau mulai ngerjain tugas</textarea>
+        </div>
+
+        <div class="field" id="bottom-text-group">
+          <label for="bottom-text">Teks bawah</label>
+          <input type="text" id="bottom-text" value="jam 23.59 masih scroll HP" placeholder="Tulis teks penutup..." />
+        </div>
+
+        <div class="field">
+          <button type="button" class="btn btn-block" id="random-caption-btn">Acak contoh teks</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field grid-2">
+          <div>
+            <label for="font-size">Ukuran huruf <span class="field-val" id="font-size-val">42px</span></label>
+            <input type="range" id="font-size" min="18" max="90" value="42" />
+          </div>
+          <div>
+            <label for="text-transform-mode">Gaya huruf</label>
+            <select id="text-transform-mode">
+              <option value="normal">Normal</option>
+              <option value="upper">Kapital semua</option>
+              <option value="spongebob">Besar-kecil</option>
+              <option value="aesthetic">Spasi lebar</option>
             </select>
           </div>
+        </div>
 
-          <div class="control-group">
-            <label>Rasio Kanvas (Siap Upload)</label>
-            <div class="ratio-row" id="ratio-row">
-              <button type="button" class="ratio-btn active" data-ratio="auto">Asli</button>
-              <button type="button" class="ratio-btn" data-ratio="1:1">1:1 Feed</button>
-              <button type="button" class="ratio-btn" data-ratio="9:16">9:16 Story</button>
-              <button type="button" class="ratio-btn" data-ratio="16:9">16:9 YT</button>
-            </div>
+        <div class="field grid-2">
+          <div>
+            <label for="text-color">Warna teks</label>
+            <input type="color" id="text-color" value="#ffffff" />
           </div>
-
-          <div id="tweet-meta" class="control-group row hidden">
-            <div>
-              <label for="tweet-name">Nama Samaran</label>
-              <input type="text" id="tweet-name" value="Warga Netizen" />
-            </div>
-            <div>
-              <label for="tweet-handle">@akun_gabut</label>
-              <input type="text" id="tweet-handle" value="@ngasal_banget" />
-            </div>
+          <div>
+            <label for="stroke-color">Garis tepi</label>
+            <input type="color" id="stroke-color" value="#000000" />
           </div>
+        </div>
+      </div>
 
-          <div class="control-group">
-            <label for="top-text">Teks Atas / Setup Cerita</label>
-            <textarea id="top-text" placeholder="Tulis pembuka yang bikin penasaran...">POV: Kamu bilang "nanti jam 8 aku mulai ngerjain tugas"</textarea>
-          </div>
+      <!-- TAB: EFEK -->
+      <div id="tab-efek" class="tab-panel">
+        <div class="field">
+          <label for="filter-preset">Filter gambar</label>
+          <select id="filter-preset">
+            <option value="none">Tanpa filter</option>
+            <option value="deepfry">Deep fry (saturasi &amp; kontras tinggi)</option>
+            <option value="dramatic">Hitam putih</option>
+            <option value="panik">Nuansa merah</option>
+            <option value="pixelate">Piksel kotak (burik)</option>
+            <option value="invert">Invert warna</option>
+          </select>
+        </div>
 
-          <div class="control-group" id="bottom-text-group">
-            <label for="bottom-text">Teks Bawah / Plot Twist</label>
-            <input type="text" id="bottom-text" value="sekarang jam 23.59 masih scroll hp" placeholder="Tulis ending yang ngena..." />
-          </div>
+        <div class="field">
+          <label for="deepfry-level">Intensitas <span class="field-val" id="effect-val">50%</span></label>
+          <input type="range" id="deepfry-level" min="10" max="100" value="50" />
+        </div>
 
-          <div class="control-group">
-            <button type="button" class="action-btn btn-fun" id="random-caption-btn">🎲 Otak Buntu? Kocok Ide Receh!</button>
-          </div>
+        <div class="divider"></div>
 
-          <div class="control-group row">
-            <div>
-              <label for="font-size">Gedein Huruf: <span id="font-size-val">42</span>px</label>
-              <input type="range" id="font-size" min="18" max="90" value="42" />
-            </div>
-            <div>
-              <label for="text-transform-mode">Nada Bicara</label>
-              <select id="text-transform-mode">
-                <option value="normal">Biasa Aja (Sopan)</option>
-                <option value="upper">TERIAK (ALL CAPS)</option>
-                <option value="spongebob">SpOnGeBoB nGeLeDeK</option>
-                <option value="aesthetic">A E S T H E T I C</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="control-group row">
-            <div>
-              <label for="text-color">Warna Tulisannya</label>
-              <input type="color" id="text-color" value="#ffffff" />
-            </div>
-            <div>
-              <label for="stroke-color">Warna Pinggirannya</label>
-              <input type="color" id="stroke-color" value="#000000" />
-            </div>
+        <div class="field">
+          <label for="watermark-text">Watermark di gambar</label>
+          <input type="text" id="watermark-text" placeholder="Opsional..." value="" />
+          <div class="chip-row">
+            <button type="button" class="chip" data-wm="sumber: trust me bro">trust me bro</button>
+            <button type="button" class="chip" data-wm="kuota sekarat">kuota sekarat</button>
+            <button type="button" class="chip" data-wm="valid no debat">valid no debat</button>
           </div>
         </div>
 
-        <!-- TAB 2: EFEK KOCAK -->
-        <div id="tab-efek" class="tab-content">
-          <div class="control-group">
-            <label for="filter-preset">Pilih Tingkat Kegosongan</label>
-            <select id="filter-preset">
-              <option value="none">Normal (Masih Waras)</option>
-              <option value="deepfry">🔥 Deep Fried (Digoreng Sampe Kering)</option>
-              <option value="dramatic">🎬 Hitam Putih (Vibes Dokumenter)</option>
-              <option value="panik">🚨 Panik Mode (Darurat Nilai Anjlok)</option>
-              <option value="pixelate">🥔 Burik Kotak-Kotak (Sensor TV)</option>
-              <option value="invert">👽 Invert (Dunia Terbalik)</option>
-            </select>
-          </div>
+        <div class="divider"></div>
 
-          <div class="control-group">
-            <label for="deepfry-level">Level Gosong / Burik: <span id="effect-val">50</span>%</label>
-            <input type="range" id="deepfry-level" min="10" max="100" value="50" />
-          </div>
+        <div class="field">
+          <label class="check-row">
+            <input type="checkbox" id="vignette-check" />
+            Vignette (tepi gelap)
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="laser-eyes-check" />
+            Overlay merah tipis
+          </label>
+        </div>
+      </div>
 
-          <div class="control-group">
-            <label for="watermark-text">Cap Hak Cipta Jalur Santai</label>
-            <input type="text" id="watermark-text" placeholder="Kosongin kalau mau anonim..." value="" />
-            <div class="chip-row">
-              <button type="button" class="chip-btn" data-wm="sumber: trust me bro">trust me bro</button>
-              <button type="button" class="chip-btn" data-wm="dibuat pake kuota sekarat">kuota sekarat</button>
-              <button type="button" class="chip-btn" data-wm="valid no debat 100%">valid no debat</button>
-              <button type="button" class="chip-btn" data-wm="admin lagi ngantuk">admin ngantuk</button>
+      <!-- TAB: STIKER -->
+      <div id="tab-stiker" class="tab-panel">
+        <div class="field">
+          <span class="field-label">Pilih stiker</span>
+          <div class="sticker-grid">
+            <button type="button" class="sticker-btn" data-emoji="💀">💀</button>
+            <button type="button" class="sticker-btn" data-emoji="😭">😭</button>
+            <button type="button" class="sticker-btn" data-emoji="🤡">🤡</button>
+            <button type="button" class="sticker-btn" data-emoji="🔥">🔥</button>
+            <button type="button" class="sticker-btn" data-emoji="🗿">🗿</button>
+            <button type="button" class="sticker-btn" data-emoji="👀">👀</button>
+            <button type="button" class="sticker-btn" data-emoji="🫡">🫡</button>
+            <button type="button" class="sticker-btn" data-emoji="📉">📉</button>
+            <button type="button" class="sticker-btn" data-emoji="💯">💯</button>
+            <button type="button" class="sticker-btn" data-emoji="🚫">🚫</button>
+            <button type="button" class="sticker-btn" data-emoji="🧠">🧠</button>
+            <button type="button" class="sticker-btn" data-emoji="💸">💸</button>
+            <button type="button" class="sticker-btn" data-emoji="🚨">🚨</button>
+            <button type="button" class="sticker-btn" data-emoji="🫠">🫠</button>
+            <button type="button" class="sticker-btn" data-emoji="🤨">🤨</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sticker-size">Ukuran default stiker <span class="field-val" id="sticker-size-val">72px</span></label>
+          <input type="range" id="sticker-size" min="32" max="180" value="72" />
+        </div>
+
+        <div id="selected-sticker-box" class="selected-box hidden">
+          <span class="field-label">Stiker dipilih: <span id="sel-emoji-label"></span></span>
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <label for="sel-sticker-size">Ukuran <span class="field-val" id="sel-size-val">72px</span></label>
+              <input type="range" id="sel-sticker-size" min="28" max="220" value="72" />
+            </div>
+            <div>
+              <label for="sel-sticker-rot">Rotasi <span class="field-val" id="sel-rot-val">0°</span></label>
+              <input type="range" id="sel-sticker-rot" min="-180" max="180" value="0" />
             </div>
           </div>
-
-          <div class="control-group">
-            <label class="checkbox-row">
-              <input type="checkbox" id="vignette-check" />
-              Gelapin Pinggir (Biar Berasa Sinematik)
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="laser-eyes-check" />
-              Aura Merah Menyala (Mode Serius)
-            </label>
-          </div>
+          <button type="button" class="btn btn-danger btn-sm btn-block" id="del-selected-sticker-btn" style="margin-top:10px;">Hapus stiker ini</button>
         </div>
 
-        <!-- TAB 3: STIKER -->
-        <div id="tab-stiker" class="tab-content">
-          <div class="control-group">
-            <label>Pilih emoji buat nambahin bumbu drama:</label>
-            <div class="sticker-grid" id="sticker-grid">
-              <button type="button" class="sticker-btn" data-emoji="💀">💀</button>
-              <button type="button" class="sticker-btn" data-emoji="😭">😭</button>
-              <button type="button" class="sticker-btn" data-emoji="🤡">🤡</button>
-              <button type="button" class="sticker-btn" data-emoji="🔥">🔥</button>
-              <button type="button" class="sticker-btn" data-emoji="🗿">🗿</button>
-              <button type="button" class="sticker-btn" data-emoji="👀">👀</button>
-              <button type="button" class="sticker-btn" data-emoji="🫡">🫡</button>
-              <button type="button" class="sticker-btn" data-emoji="📉">📉</button>
-              <button type="button" class="sticker-btn" data-emoji="💯">💯</button>
-              <button type="button" class="sticker-btn" data-emoji="🚫">🚫</button>
-              <button type="button" class="sticker-btn" data-emoji="🧠">🧠</button>
-              <button type="button" class="sticker-btn" data-emoji="💸">💸</button>
-              <button type="button" class="sticker-btn" data-emoji="🚨">🚨</button>
-              <button type="button" class="sticker-btn" data-emoji="🫠">🫠</button>
-              <button type="button" class="sticker-btn" data-emoji="🤨">🤨</button>
-            </div>
-          </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="btn" id="undo-sticker-btn">Hapus terakhir</button>
+          <button type="button" class="btn" id="clear-sticker-btn">Hapus semua</button>
+        </div>
+        <p class="note">Ketuk atau klik stiker di kanvas untuk mengubah ukuran dan rotasi, atau seret untuk memindahkan posisi.</p>
+      </div>
 
-          <div class="control-group">
-            <label for="sticker-size">Ukuran Stiker Baru: <span id="sticker-size-val">72</span>px</label>
-            <input type="range" id="sticker-size" min="32" max="180" value="72" />
-          </div>
-
-          <div id="selected-sticker-box" class="selected-sticker-box hidden">
-            <label style="color: var(--accent);">Stiker Terpilih: <span id="sel-emoji-label">💀</span></label>
-            <div class="row">
-              <div>
-                <label for="sel-sticker-size">Ukuran: <span id="sel-size-val">72</span>px</label>
-                <input type="range" id="sel-sticker-size" min="28" max="220" value="72" />
-              </div>
-              <div>
-                <label for="sel-sticker-rot">Putar: <span id="sel-rot-val">0</span>°</label>
-                <input type="range" id="sel-sticker-rot" min="-180" max="180" value="0" />
-              </div>
-            </div>
-            <button type="button" class="action-btn btn-outline" id="del-selected-sticker-btn" style="margin-top:8px;">🗑 Hapus Stiker Ini</button>
-          </div>
-
-          <div class="btn-row" style="margin-top:10px;">
-            <button type="button" class="action-btn btn-outline" id="undo-sticker-btn">Cabut 1 Terakhir</button>
-            <button type="button" class="action-btn btn-outline" id="clear-sticker-btn">Sapu Bersih</button>
-          </div>
-          <p class="hint" style="text-align: left; margin-top: 8px;">Ketuk/klik stiker di kanvas buat muter &amp; ukur ulang, atau seret buat geser.</p>
+      <!-- TAB: DRAFT -->
+      <div id="tab-draft" class="tab-panel">
+        <div class="draft-status">
+          <strong id="active-draft-label">Belum disimpan</strong>
+          <span id="draft-count-badge">0 tersimpan</span>
         </div>
 
-        <!-- TAB 4: MULTI-DRAFT -->
-        <div id="tab-draft" class="tab-content">
-          <div class="control-group">
-            <label for="draft-name-input">Nama Draft (opsional)</label>
-            <input type="text" id="draft-name-input" placeholder="Misal: Meme Ujian Matematika..." />
-          </div>
-          <div class="btn-row control-group">
-            <button type="button" class="action-btn btn-copy" id="save-new-draft-btn">➕ Simpan Draft Baru</button>
-            <button type="button" class="action-btn btn-secondary" id="update-draft-btn">💾 Timpa Draft Aktif</button>
-          </div>
-          <p class="hint" style="text-align: left; margin-top: 0;">Klik kartu draft buat buka &amp; lanjut ngedit. Gambar ikut disimpen (selama kuota browser cukup).</p>
-          <div class="draft-list" id="draft-list"></div>
+        <div class="field">
+          <label for="draft-name-input">Nama draft (opsional)</label>
+          <input type="text" id="draft-name-input" placeholder="Contoh: Tugas Matematika" />
         </div>
 
-        <!-- Tombol Aksi & Export -->
-        <div class="btn-group">
-          <div class="btn-row">
-            <button type="button" class="action-btn btn-download" id="download-hd-btn">💾 Sedot PNG (Jernih)</button>
-            <button type="button" class="action-btn btn-potato" id="download-potato-btn">🥔 Sedot 144p Burik</button>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="action-btn btn-copy" id="copy-btn">📋 Copy (Tinggal Paste)</button>
-            <button type="button" class="action-btn btn-secondary" id="share-btn">📤 Sebar ke Dunia</button>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="action-btn btn-secondary" id="undo-text-btn">↩ Ralat Teks</button>
-            <button type="button" class="action-btn btn-secondary" id="redo-text-btn">↪ Balikin Lagi</button>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="action-btn btn-secondary" id="fullscreen-btn">🔍 Mode Bioskop</button>
-            <button type="button" class="action-btn btn-secondary" id="clear-draft-btn">🗑️ Sapu Semua Draft</button>
-          </div>
-          <button type="button" class="action-btn btn-outline" id="reset-btn">🔄 Mulai Hidup Baru (Kanvas Kosong)</button>
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" id="save-new-draft-btn">Simpan baru</button>
+          <button type="button" class="btn" id="update-draft-btn">Perbarui aktif</button>
         </div>
-      </aside>
 
-      <!-- Preview Canvas -->
-      <main class="panel preview-wrap" id="preview-wrap">
-        <button type="button" id="fs-close-btn" class="fs-close-btn" title="Kabur dari Mode Bioskop (Esc)">×</button>
-        <canvas id="meme-canvas" width="760" height="520"></canvas>
-        <p class="hint" id="resolution-info">Ukuran karya: 760 × 520 px • Rasio: Asli</p>
-        <div class="shortcut-bar">
-          <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> Undo teks</span>
-          <span><kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo teks</span>
-          <span><kbd>Delete</kbd> Hapus stiker terpilih</span>
-          <span><kbd>Esc</kbd> Tutup fullscreen</span>
+        <div class="draft-list" id="draft-list"></div>
+
+        <div class="divider"></div>
+        <button type="button" class="btn btn-danger btn-block btn-sm" id="clear-draft-btn">Hapus semua draft</button>
+      </div>
+
+      <!-- FOOTER AKSI -->
+      <div class="sidebar-footer">
+        <div class="grid-2">
+          <button type="button" class="btn" id="download-potato-btn">Unduh 144p</button>
+          <button type="button" class="btn" id="share-btn">Bagikan</button>
         </div>
-        <div class="studio-watermark">made by: studiobuya</div>
-      </main>
-    </div>
+        <div class="grid-2">
+          <button type="button" class="btn" id="fullscreen-btn">Layar penuh</button>
+          <button type="button" class="btn" id="reset-btn">Reset kanvas</button>
+        </div>
+      </div>
+    </aside>
 
-    <div class="mobile-watermark-footer">
-      <div class="studio-watermark" style="margin-top: 0;">made by: studiobuya</div>
-    </div>
+    <main class="stage" id="preview-wrap">
+      <button type="button" id="fs-close-btn" class="fs-close">Tutup</button>
+      <canvas id="meme-canvas" width="760" height="520"></canvas>
+      <div class="stage-bar">
+        <span class="mono" id="resolution-info">760 × 520 px · Asli</span>
+        <span class="shortcut-hint">Ctrl+Z Undo · Ctrl+Y Redo · Del Hapus stiker</span>
+      </div>
+    </main>
   </div>
 
-  <div id="meme-toast" class="meme-toast" role="status" aria-live="polite"></div>
+  <div id="meme-toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const canvas = document.getElementById("meme-canvas");
@@ -1024,12 +975,8 @@
     const previewWrap = document.getElementById("preview-wrap");
     const toastEl = document.getElementById("meme-toast");
 
-    // Elemen header
-    const sfxToggleBtn = document.getElementById("sfx-toggle-btn");
-    const themeToggleBtn = document.getElementById("theme-toggle-btn");
-
-    // Elemen kontrol
     const imageInput = document.getElementById("image-input");
+    const fileLabelText = document.getElementById("file-label-text");
     const templateMode = document.getElementById("template-mode");
     const tweetMeta = document.getElementById("tweet-meta");
     const tweetName = document.getElementById("tweet-name");
@@ -1060,7 +1007,6 @@
     const fullscreenBtn = document.getElementById("fullscreen-btn");
     const fsCloseBtn = document.getElementById("fs-close-btn");
 
-    // Elemen Multi-Draft
     const draftNameInput = document.getElementById("draft-name-input");
     const draftListEl = document.getElementById("draft-list");
     const activeDraftLabel = document.getElementById("active-draft-label");
@@ -1068,167 +1014,58 @@
 
     const DRAFTS_KEY = "meme_gen_v2_drafts_list";
     const LAST_STATE_KEY = "meme_gen_v2_draft";
-    const PREFS_KEY = "meme_gen_v3_prefs";
 
     let uploadedImage = null;
     let uploadedImageDataUrl = null;
-    let stickers = []; // { emoji, x, y, size, rot }
+    let stickers = [];
     let selectedStickerIndex = -1;
     let draggingIndex = -1;
     let dragOffset = { x: 0, y: 0 };
     let aspectRatio = "auto";
     let toastTimer = null;
-    let sfxEnabled = true;
-    let currentTheme = "dark";
-
-    const themes = [
-      { id: "dark", label: "🎨 Tema: Malam" },
-      { id: "neon", label: "🎨 Tema: Neon" },
-      { id: "warnet", label: "🎨 Tema: Warnet" }
-    ];
-
     let drafts = [];
     let activeDraftId = null;
 
-    // === AUTO DETEKSI PERANGKAT (TANPA TOMBOL MODE) ===
-    function isMobileEnvironment() {
-      const narrowScreen = window.innerWidth <= 900;
-      const coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      const mobileUA = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      return narrowScreen || (coarsePointer && mobileUA);
-    }
-
-    function applyDeviceMode() {
-      document.documentElement.setAttribute("data-device", isMobileEnvironment() ? "mobile" : "desktop");
-    }
-
-    window.addEventListener("resize", applyDeviceMode);
-    applyDeviceMode();
-
-    // Web Audio API mini SFX
-    let audioCtx = null;
-    function playSfx(type = "pop") {
-      if (!sfxEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        const now = audioCtx.currentTime;
-
-        if (type === "pop") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-          osc.start(now);
-          osc.stop(now + 0.1);
-        } else if (type === "save") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(523, now);
-          osc.frequency.setValueAtTime(659, now + 0.07);
-          osc.frequency.setValueAtTime(784, now + 0.14);
-          gain.gain.setValueAtTime(0.07, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else if (type === "bonk") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(90, now + 0.14);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-          osc.start(now);
-          osc.stop(now + 0.16);
-        }
-      } catch {}
-    }
-
-    function savePrefs() {
-      try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify({ sfxEnabled, currentTheme }));
-      } catch {}
-    }
-
-    function applyTheme(themeId) {
-      currentTheme = themeId;
-      document.documentElement.setAttribute("data-theme", themeId);
-      const t = themes.find((x) => x.id === themeId) || themes[0];
-      themeToggleBtn.textContent = t.label;
-      savePrefs();
-    }
-
-    function loadPrefs() {
-      try {
-        const raw = localStorage.getItem(PREFS_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (typeof p.sfxEnabled === "boolean") sfxEnabled = p.sfxEnabled;
-          sfxToggleBtn.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-          if (p.currentTheme) applyTheme(p.currentTheme);
-        }
-      } catch {}
-    }
-
-    sfxToggleBtn.addEventListener("click", () => {
-      sfxEnabled = !sfxEnabled;
-      sfxToggleBtn.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-      savePrefs();
-      if (sfxEnabled) playSfx("pop");
-    });
-
-    themeToggleBtn.addEventListener("click", () => {
-      const idx = themes.findIndex((x) => x.id === currentTheme);
-      const next = themes[(idx + 1) % themes.length];
-      applyTheme(next.id);
-      playSfx("pop");
-    });
-
-    // Bank caption kocak
     const randomCaptions = [
-      { top: 'POV: Kamu bilang "bentar lagi tidur"', bottom: "tiba-tiba denger suara ayam berkokok" },
-      { top: "Otak jam 14.00 siang: kosong melompong", bottom: "Otak jam 02.00 pagi: ingat semua hal memalukan di SD" },
-      { top: "Ekspektasi: belajar produktif 3 jam nonstop", bottom: "Realita: merapikan meja 10 menit lalu capek" },
-      { top: "Ketika guru bilang: soalnya gampang kok", bottom: "soalnya ternyata pakai bahasa planet lain" },
-      { top: "Dompet tanggal 1: sultan bebas jajan", bottom: "Dompet tanggal 25: air putih terasa manis" },
-      { top: "Guru: ada yang mau ditanyakan?", bottom: "Satu kelas: hening seperti di dalam goa" },
-      { top: "Buka HP cuma mau cek jam", bottom: "20 menit kemudian malah nonton cara bikin kandang ayam" },
-      { top: "Teman: santai, aku gak akan spoiler", bottom: "2 menit kemudian: kasihan ya yang di ending..." }
+      { top: 'POV: Bilang "bentar lagi tidur"', bottom: "tiba-tiba sudah dengar suara ayam" },
+      { top: "Otak jam 14.00: kosong", bottom: "Otak jam 02.00: ingat kejadian memalukan waktu SD" },
+      { top: "Rencana: belajar 3 jam nonstop", bottom: "Realita: beresin meja 10 menit lalu capek" },
+      { top: "Kata guru: soalnya gampang kok", bottom: "Ternyata beda jauh dari yang di papan tulis" },
+      { top: "Tanggal 1: bebas jajan", bottom: "Tanggal 25: air putih terasa cukup" },
+      { top: "Guru: ada yang mau ditanyakan?", bottom: "Satu kelas langsung diam" },
+      { top: "Buka HP cuma mau lihat jam", bottom: "20 menit kemudian malah nonton video random" }
     ];
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    // Tab switching
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
 
-    // Rasio Kanvas
+    // Rasio
     function setAspectRatioUI(ratio) {
       aspectRatio = ratio;
-      document.querySelectorAll(".ratio-btn").forEach((b) => {
+      document.querySelectorAll(".seg-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.ratio === ratio);
       });
     }
 
-    document.querySelectorAll(".ratio-btn").forEach((btn) => {
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         setAspectRatioUI(btn.dataset.ratio);
         renderMeme();
         saveLastState();
-        playSfx("pop");
       });
     });
 
@@ -1308,19 +1145,14 @@
     }
 
     function drawPlaceholder(c, w, h, x = 0, y = 0) {
-      const grad = c.createLinearGradient(x, y, x + w, y + h);
-      grad.addColorStop(0, "#1d4ed8");
-      grad.addColorStop(0.5, "#7e22ce");
-      grad.addColorStop(1, "#0f172a");
-      c.fillStyle = grad;
+      c.fillStyle = "#1f1f23";
       c.fillRect(x, y, w, h);
-
       if (w > 180) {
-        c.fillStyle = "rgba(255,255,255,0.22)";
-        c.font = "bold 20px system-ui, sans-serif";
+        c.fillStyle = "#71717a";
+        c.font = "500 18px system-ui, sans-serif";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText("Upload foto buat mulai bikin meme", x + w / 2, y + h / 2);
+        c.fillText("Belum ada gambar — unggah atau seret ke sini", x + w / 2, y + h / 2);
       }
     }
 
@@ -1349,15 +1181,13 @@
 
       ctx.save();
       if (preset === "deepfry") {
-        const sat = 180 + lvl * 2.2;
-        const con = 130 + lvl * 1.4;
-        ctx.filter = `saturate(${sat}%) contrast(${con}%) brightness(105%)`;
+        ctx.filter = `saturate(${180 + lvl * 2.2}%) contrast(${130 + lvl * 1.4}%) brightness(105%)`;
       } else if (preset === "dramatic") {
-        ctx.filter = "grayscale(100%) contrast(155%) brightness(88%)";
+        ctx.filter = "grayscale(100%) contrast(145%) brightness(92%)";
       } else if (preset === "panik") {
-        ctx.filter = "contrast(150%) saturate(220%) hue-rotate(-25deg)";
+        ctx.filter = "contrast(145%) saturate(200%) hue-rotate(-22deg)";
       } else if (preset === "invert") {
-        ctx.filter = "invert(100%) contrast(120%)";
+        ctx.filter = "invert(100%) contrast(115%)";
       } else {
         ctx.filter = "none";
       }
@@ -1374,8 +1204,8 @@
           destX + targetW / 2, destY + targetH / 2, 20,
           destX + targetW / 2, destY + targetH / 2, Math.max(targetW, targetH) * 0.6
         );
-        rad.addColorStop(0, laserEyesCheck.checked ? "rgba(255, 0, 0, 0.25)" : "rgba(255, 0, 0, 0.08)");
-        rad.addColorStop(1, "rgba(220, 38, 38, 0.45)");
+        rad.addColorStop(0, laserEyesCheck.checked ? "rgba(220, 38, 38, 0.22)" : "rgba(220, 38, 38, 0.06)");
+        rad.addColorStop(1, "rgba(185, 28, 28, 0.42)");
         ctx.fillStyle = rad;
         ctx.fillRect(destX, destY, targetW, targetH);
       }
@@ -1386,7 +1216,7 @@
           destX + targetW / 2, destY + targetH / 2, Math.max(targetW, targetH) * 0.72
         );
         vig.addColorStop(0, "rgba(0,0,0,0)");
-        vig.addColorStop(1, "rgba(0,0,0,0.78)");
+        vig.addColorStop(1, "rgba(0,0,0,0.75)");
         ctx.fillStyle = vig;
         ctx.fillRect(destX, destY, targetW, targetH);
       }
@@ -1401,17 +1231,17 @@
       selectedStickerBox.classList.remove("hidden");
       selEmojiLabel.textContent = s.emoji;
       selStickerSize.value = s.size;
-      selSizeVal.textContent = Math.round(s.size);
+      selSizeVal.textContent = Math.round(s.size) + "px";
       selStickerRot.value = s.rot || 0;
-      selRotVal.textContent = Math.round(s.rot || 0);
+      selRotVal.textContent = Math.round(s.rot || 0) + "°";
     }
 
     function renderMeme(forExport = false) {
       const mode = templateMode.value;
       const fontSize = Number(fontSizeInput.value);
-      fontSizeVal.textContent = fontSize;
-      effectVal.textContent = deepfryLevel.value;
-      stickerSizeVal.textContent = stickerSizeInput.value;
+      fontSizeVal.textContent = fontSize + "px";
+      effectVal.textContent = deepfryLevel.value + "%";
+      stickerSizeVal.textContent = stickerSizeInput.value + "px";
 
       tweetMeta.classList.toggle("hidden", mode !== "tweet");
       bottomTextGroup.classList.toggle("hidden", mode === "tweet" || mode === "chat");
@@ -1425,52 +1255,50 @@
         ctx.font = `${bodyFs}px system-ui, sans-serif`;
         const lines = wrapText(topText, imgW - 56);
         const lineStep = Math.round(fontSize * 0.88);
-        const headerH = 88 + lines.length * lineStep + 22;
+        const headerH = 88 + lines.length * lineStep + 20;
         canvas.width = imgW;
         canvas.height = headerH + imgH;
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.fillStyle = "#38bdf8";
+        ctx.fillStyle = "#18181b";
         ctx.beginPath();
-        ctx.arc(46, 44, 22, 0, Math.PI * 2);
+        ctx.arc(46, 44, 21, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#082f49";
-        ctx.font = "bold 20px system-ui, sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 18px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText((tweetName.value || "W")[0].toUpperCase(), 46, 45);
 
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 19px system-ui, sans-serif";
+        ctx.fillStyle = "#09090b";
+        ctx.font = "700 18px system-ui, sans-serif";
         const displayName = tweetName.value || "Warga Netizen";
-        ctx.fillText(displayName, 80, 24);
+        ctx.fillText(displayName, 78, 25);
         const nameW = ctx.measureText(displayName).width;
 
         ctx.fillStyle = "#1d9bf0";
         ctx.beginPath();
-        ctx.arc(80 + nameW + 14, 34, 8, 0, Math.PI * 2);
+        ctx.arc(78 + nameW + 13, 34, 8, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 10px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("✓", 80 + nameW + 14, 34.5);
+        ctx.fillText("✓", 78 + nameW + 13, 34.5);
 
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.fillStyle = "#64748b";
-        ctx.font = "15px system-ui, sans-serif";
-        ctx.fillText(tweetHandle.value || "@ngasal_banget", 80, 48);
+        ctx.fillStyle = "#71717a";
+        ctx.font = "14px system-ui, sans-serif";
+        ctx.fillText(tweetHandle.value || "@ngasal_banget", 78, 48);
 
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#09090b";
         ctx.font = `${bodyFs}px system-ui, sans-serif`;
-        lines.forEach((line, i) => {
-          ctx.fillText(line, 28, 86 + i * lineStep);
-        });
+        lines.forEach((line, i) => ctx.fillText(line, 28, 86 + i * lineStep));
 
         drawBaseImage(imgW, imgH, 0, headerH);
       } else if (mode === "demotivational") {
@@ -1501,8 +1329,8 @@
 
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-
         let curY = pad + imgH + 22;
+
         ctx.fillStyle = "#ffffff";
         ctx.font = `bold ${titleFs}px Georgia, serif`;
         titleLines.forEach((line) => {
@@ -1511,7 +1339,7 @@
         });
 
         curY += 8;
-        ctx.fillStyle = "#e2e8f0";
+        ctx.fillStyle = "#e4e4e7";
         ctx.font = `${subFs}px system-ui, sans-serif`;
         subLines.forEach((line) => {
           ctx.fillText(line, canvas.width / 2, curY);
@@ -1559,16 +1387,15 @@
             const bx = (canvas.width - boxW) / 2;
             const by = centerY - boxH / 2;
 
-            ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
-            roundRect(bx, by, boxW, boxH, 14);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+            roundRect(bx, by, boxW, boxH, 10);
             ctx.fill();
 
-            ctx.fillStyle = "#0f172a";
+            ctx.fillStyle = "#09090b";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             lines.forEach((line, i) => {
-              const ly = by + 11 + lh / 2 + i * lh;
-              ctx.fillText(line, canvas.width / 2, ly);
+              ctx.fillText(line, canvas.width / 2, by + 11 + lh / 2 + i * lh);
             });
           };
 
@@ -1587,15 +1414,13 @@
             const by = 26;
 
             ctx.fillStyle = "#005c4b";
-            roundRect(bx, by, boxW, boxH, 16);
+            roundRect(bx, by, boxW, boxH, 14);
             ctx.fill();
 
-            ctx.fillStyle = "#f8fafc";
+            ctx.fillStyle = "#f4f4f5";
             ctx.textAlign = "left";
             ctx.textBaseline = "top";
-            lines.forEach((line, i) => {
-              ctx.fillText(line, bx + 20, by + 14 + i * lh);
-            });
+            lines.forEach((line, i) => ctx.fillText(line, bx + 20, by + 14 + i * lh));
 
             ctx.fillStyle = "rgba(255,255,255,0.65)";
             ctx.font = "12px system-ui, sans-serif";
@@ -1608,8 +1433,8 @@
       const wm = watermarkInput.value.trim();
       if (wm) {
         ctx.save();
-        ctx.font = "bold 14px system-ui, sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "600 13px system-ui, sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.78)";
         ctx.strokeStyle = "rgba(0,0,0,0.8)";
         ctx.lineWidth = 3;
         ctx.textAlign = "right";
@@ -1629,15 +1454,16 @@
         ctx.fillText(s.emoji, 0, 0);
 
         if (!forExport && i === selectedStickerIndex) {
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.9)";
+          ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 2;
-          ctx.setLineDash([5, 4]);
+          ctx.setLineDash([4, 4]);
           ctx.strokeRect(-s.size * 0.58, -s.size * 0.58, s.size * 1.16, s.size * 1.16);
         }
         ctx.restore();
       });
 
-      resolutionInfo.textContent = `Ukuran karya: ${canvas.width} × ${canvas.height} px • Rasio: ${aspectRatio === "auto" ? "Asli" : aspectRatio}`;
+      const ratioText = aspectRatio === "auto" ? "Asli" : aspectRatio;
+      resolutionInfo.textContent = `${canvas.width} × ${canvas.height} px · ${ratioText}`;
     }
 
     function exportWithCleanCanvas(callback) {
@@ -1653,6 +1479,7 @@
       if (!dataUrl) {
         uploadedImage = null;
         uploadedImageDataUrl = null;
+        fileLabelText.textContent = "Unggah gambar";
         if (callback) callback();
         return;
       }
@@ -1667,15 +1494,15 @@
 
     function loadImageFile(file) {
       if (!file || !file.type.startsWith("image/")) {
-        showToast("Eits, itu bukan gambar! Kirim JPG, PNG, atau WebP ya.");
+        showToast("Format file tidak didukung. Gunakan JPG, PNG, atau WebP.");
         return;
       }
+      fileLabelText.textContent = file.name.length > 22 ? file.name.slice(0, 20) + "…" : file.name;
       const reader = new FileReader();
       reader.onload = (ev) => {
         loadImageFromDataUrl(ev.target.result, () => {
           renderMeme();
-          playSfx("pop");
-          showToast("Mantap, korban baru sudah masuk!");
+          showToast("Gambar dimuat");
         });
       };
       reader.readAsDataURL(file);
@@ -1723,9 +1550,7 @@
 
     function collectState() {
       const data = { aspectRatio };
-      draftFields.forEach(([key, el, prop]) => {
-        data[key] = el[prop];
-      });
+      draftFields.forEach(([key, el, prop]) => data[key] = el[prop]);
       data.stickers = JSON.parse(JSON.stringify(stickers));
       return data;
     }
@@ -1787,17 +1612,15 @@
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
         return true;
       } catch {
-        showToast("Memori browser penuh! Hapus draft lama atau pakai gambar lebih kecil.");
+        showToast("Penyimpanan browser penuh. Hapus draft lama terlebih dahulu.");
         return false;
       }
     }
 
     function updateActiveBadge() {
-      draftCountBadge.textContent = `${drafts.length} Draft`;
+      draftCountBadge.textContent = `${drafts.length} tersimpan`;
       const active = drafts.find((d) => d.id === activeDraftId);
-      activeDraftLabel.textContent = active
-        ? `Draft aktif: ${active.name}`
-        : "Draft aktif: Belum disimpen";
+      activeDraftLabel.textContent = active ? active.name : "Belum disimpan";
     }
 
     function formatTime(ts) {
@@ -1807,14 +1630,14 @@
     function renderDraftList() {
       updateActiveBadge();
       if (drafts.length === 0) {
-        draftListEl.innerHTML = `<p class="hint" style="margin: 12px 0;">Belum ada draft tersimpan. Klik <strong>➕ Simpan Draft Baru</strong> buat mulai koleksi!</p>`;
+        draftListEl.innerHTML = `<p class="note">Belum ada draft yang disimpan.</p>`;
         return;
       }
 
       draftListEl.innerHTML = "";
       drafts.forEach((d) => {
-        const card = document.createElement("div");
-        card.className = "draft-card" + (d.id === activeDraftId ? " active" : "");
+        const item = document.createElement("div");
+        item.className = "draft-item" + (d.id === activeDraftId ? " active" : "");
 
         const thumb = document.createElement("img");
         thumb.className = "draft-thumb";
@@ -1822,41 +1645,29 @@
         thumb.alt = d.name;
 
         const info = document.createElement("div");
-        info.className = "draft-info";
-        info.innerHTML = `
-          <div class="draft-title"></div>
-          <div class="draft-meta">${d.state.template.toUpperCase()} • ${formatTime(d.updatedAt)}${d.imageDataUrl ? " • 📷" : ""}</div>
-        `;
-        info.querySelector(".draft-title").textContent = d.name;
+        info.className = "draft-meta-wrap";
+        info.innerHTML = `<div class="draft-name"></div><div class="draft-sub">${d.state.template} · ${formatTime(d.updatedAt)}</div>`;
+        info.querySelector(".draft-name").textContent = d.name;
         info.addEventListener("click", () => openDraft(d.id));
 
-        const actions = document.createElement("div");
-        actions.className = "draft-actions";
+        const btns = document.createElement("div");
+        btns.className = "draft-btns";
 
-        const renameBtn = document.createElement("button");
-        renameBtn.type = "button";
-        renameBtn.className = "icon-btn";
-        renameBtn.title = "Ganti nama draft";
-        renameBtn.textContent = "✏️";
-        renameBtn.addEventListener("click", () => renameDraft(d.id));
-
-        const dupBtn = document.createElement("button");
-        dupBtn.type = "button";
-        dupBtn.className = "icon-btn";
-        dupBtn.title = "Duplikat draft";
-        dupBtn.textContent = "📄";
-        dupBtn.addEventListener("click", () => duplicateDraft(d.id));
+        const renBtn = document.createElement("button");
+        renBtn.type = "button";
+        renBtn.className = "btn btn-sm";
+        renBtn.textContent = "Ubah";
+        renBtn.addEventListener("click", () => renameDraft(d.id));
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "icon-btn del";
-        delBtn.title = "Hapus draft";
-        delBtn.textContent = "🗑";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "Hapus";
         delBtn.addEventListener("click", () => deleteDraft(d.id));
 
-        actions.append(renameBtn, dupBtn, delBtn);
-        card.append(thumb, info, actions);
-        draftListEl.appendChild(card);
+        btns.append(renBtn, delBtn);
+        item.append(thumb, info, btns);
+        draftListEl.appendChild(item);
       });
     }
 
@@ -1873,9 +1684,8 @@
 
     function saveNewDraft() {
       const customName = draftNameInput.value.trim();
-      const autoName = (topTextInput.value.trim() || `Meme #${drafts.length + 1}`).slice(0, 28);
+      const autoName = (topTextInput.value.trim() || `Draft ${drafts.length + 1}`).slice(0, 28);
       const name = customName || autoName;
-
       const entry = createDraftObject(name);
       drafts.unshift(entry);
       if (!persistDrafts()) {
@@ -1884,15 +1694,13 @@
           drafts.shift();
           return;
         }
-        showToast("Draft disimpen (tanpa gambar asli karena terlalu gede).");
+        showToast("Draft disimpan tanpa gambar karena ukuran terlalu besar.");
       } else {
-        showToast(`Draft "${name}" masuk rak!`);
+        showToast(`Draft "${name}" disimpan`);
       }
-
       activeDraftId = entry.id;
       draftNameInput.value = "";
       renderDraftList();
-      playSfx("save");
     }
 
     function updateActiveDraft() {
@@ -1915,13 +1723,10 @@
           drafts[idx] = prev;
           return;
         }
-        showToast("Draft diperbarui (tanpa gambar asli karena memori penuh).");
-      } else {
-        showToast(`Draft "${newName}" berhasil diupdate!`);
       }
       draftNameInput.value = "";
       renderDraftList();
-      playSfx("save");
+      showToast(`Draft "${newName}" diperbarui`);
     }
 
     function openDraft(id) {
@@ -1930,13 +1735,13 @@
       activeDraftId = d.id;
       applyState(d.state);
       loadImageFromDataUrl(d.imageDataUrl, () => {
+        fileLabelText.textContent = d.imageDataUrl ? "Gambar tersimpan" : "Unggah gambar";
         renderMeme();
         saveLastState();
         snapshotText();
         renderDraftList();
-        playSfx("pop");
-        showToast(`Lanjut ngedit "${d.name}"!`);
-        if (document.documentElement.getAttribute("data-device") === "mobile") {
+        showToast(`Membuka "${d.name}"`);
+        if (window.innerWidth <= 860) {
           previewWrap.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
@@ -1945,47 +1750,26 @@
     function renameDraft(id) {
       const d = drafts.find((item) => item.id === id);
       if (!d) return;
-      const next = prompt("Ganti nama draft:", d.name);
+      const next = prompt("Nama baru untuk draft:", d.name);
       if (next === null || !next.trim()) return;
       d.name = next.trim();
       d.updatedAt = Date.now();
       persistDrafts();
       renderDraftList();
-      showToast("Nama draft diganti!");
-    }
-
-    function duplicateDraft(id) {
-      const d = drafts.find((item) => item.id === id);
-      if (!d) return;
-      const copy = {
-        ...JSON.parse(JSON.stringify(d)),
-        id: `draft_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        name: `${d.name} (Salinan)`,
-        updatedAt: Date.now()
-      };
-      drafts.unshift(copy);
-      if (!persistDrafts()) {
-        drafts.shift();
-        return;
-      }
-      renderDraftList();
-      playSfx("save");
-      showToast("Draft berhasil digandakan!");
     }
 
     function deleteDraft(id) {
-      const target = drafts.find((d) => d.id === id);
       drafts = drafts.filter((d) => d.id !== id);
       if (activeDraftId === id) activeDraftId = null;
       persistDrafts();
       renderDraftList();
-      playSfx("bonk");
-      if (target) showToast(`Draft "${target.name}" dibuang ke tempat sampah.`);
+      showToast("Draft dihapus");
     }
 
     document.getElementById("save-new-draft-btn").addEventListener("click", saveNewDraft);
     document.getElementById("update-draft-btn").addEventListener("click", updateActiveDraft);
 
+    // Undo / Redo teks
     const historyStack = [];
     let historyIndex = -1;
     let isRestoringHistory = false;
@@ -1996,7 +1780,6 @@
       const snap = { top: topTextInput.value, bottom: bottomTextInput.value };
       const prev = historyStack[historyIndex];
       if (prev && prev.top === snap.top && prev.bottom === snap.bottom) return;
-
       historyStack.splice(historyIndex + 1);
       historyStack.push(snap);
       if (historyStack.length > 40) historyStack.shift();
@@ -2015,19 +1798,11 @@
     }
 
     document.getElementById("undo-text-btn").addEventListener("click", () => {
-      if (historyIndex > 0) {
-        applyHistory(historyIndex - 1);
-        playSfx("pop");
-        showToast("Oke, ralat teks berhasil.");
-      }
+      if (historyIndex > 0) applyHistory(historyIndex - 1);
     });
 
     document.getElementById("redo-text-btn").addEventListener("click", () => {
-      if (historyIndex < historyStack.length - 1) {
-        applyHistory(historyIndex + 1);
-        playSfx("pop");
-        showToast("Teks dibalikin lagi!");
-      }
+      if (historyIndex < historyStack.length - 1) applyHistory(historyIndex + 1);
     });
 
     document.getElementById("random-caption-btn").addEventListener("click", () => {
@@ -2037,19 +1812,17 @@
       renderMeme();
       saveLastState();
       snapshotText();
-      playSfx("bonk");
-      showToast("Nih, ide receh seger baru turun!");
     });
 
-    document.querySelectorAll(".chip-btn").forEach((btn) => {
+    document.querySelectorAll(".chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         watermarkInput.value = btn.dataset.wm;
         renderMeme();
         saveLastState();
-        playSfx("pop");
       });
     });
 
+    // Stiker
     document.querySelectorAll(".sticker-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         stickers.push({
@@ -2063,7 +1836,6 @@
         updateSelectedStickerUI();
         renderMeme();
         saveLastState();
-        playSfx("pop");
       });
     });
 
@@ -2071,7 +1843,7 @@
       const s = stickers[selectedStickerIndex];
       if (!s) return;
       s.size = Number(selStickerSize.value);
-      selSizeVal.textContent = s.size;
+      selSizeVal.textContent = s.size + "px";
       renderMeme();
       saveLastState();
     });
@@ -2080,7 +1852,7 @@
       const s = stickers[selectedStickerIndex];
       if (!s) return;
       s.rot = Number(selStickerRot.value);
-      selRotVal.textContent = s.rot;
+      selRotVal.textContent = s.rot + "°";
       renderMeme();
       saveLastState();
     });
@@ -2092,7 +1864,6 @@
       updateSelectedStickerUI();
       renderMeme();
       saveLastState();
-      playSfx("bonk");
     }
 
     document.getElementById("del-selected-sticker-btn").addEventListener("click", deleteSelectedSticker);
@@ -2103,7 +1874,6 @@
       updateSelectedStickerUI();
       renderMeme();
       saveLastState();
-      playSfx("bonk");
     });
 
     document.getElementById("clear-sticker-btn").addEventListener("click", () => {
@@ -2112,8 +1882,6 @@
       updateSelectedStickerUI();
       renderMeme();
       saveLastState();
-      playSfx("bonk");
-      showToast("Semua stiker disapu bersih.");
     });
 
     function getCanvasPos(e) {
@@ -2177,23 +1945,20 @@
           clearTimeout(snapTimer);
           snapTimer = setTimeout(snapshotText, 250);
         }
-        if (el === filterPreset && el.value === "deepfry") {
-          playSfx("bonk");
-        }
       });
     });
 
     stickerSizeInput.addEventListener("input", renderMeme);
 
+    // Export
     document.getElementById("download-hd-btn").addEventListener("click", () => {
       exportWithCleanCanvas(() => {
         const link = document.createElement("a");
-        link.download = `meme-hd-${Date.now()}.png`;
+        link.download = `meme-${Date.now()}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       });
-      playSfx("save");
-      showToast("Karya jernih mendarat di folder Download!");
+      showToast("PNG tersimpan");
     });
 
     document.getElementById("download-potato-btn").addEventListener("click", () => {
@@ -2212,18 +1977,17 @@
         octx.drawImage(tiny, 0, 0, out.width, out.height);
 
         const link = document.createElement("a");
-        link.download = `meme-144p-burik-${Date.now()}.jpg`;
+        link.download = `meme-144p-${Date.now()}.jpg`;
         link.href = out.toDataURL("image/jpeg", 0.22);
         link.click();
       });
-      playSfx("bonk");
-      showToast("Meme kualitas kentang siap menghebohkan grup!");
+      showToast("Gambar 144p diunduh");
     });
 
     document.getElementById("copy-btn").addEventListener("click", async () => {
       try {
         if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
-          showToast("Browser kamu belum support copy otomatis, sedot PNG aja ya.");
+          showToast("Browser belum mendukung salin gambar.");
           return;
         }
         let blob = null;
@@ -2232,15 +1996,11 @@
             canvas.toBlob((b) => { blob = b; done(); }, "image/png");
           });
         });
-        if (!blob) {
-          showToast("Waduh, gagal bungkus gambar buat dicopy.");
-          return;
-        }
+        if (!blob) return;
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        playSfx("save");
-        showToast("Kecopy! Tinggal Ctrl+V di grup sebelah.");
+        showToast("Disalin ke clipboard");
       } catch {
-        showToast("Gagal nyalin nih. Pakai tombol Sedot PNG aja kalau dari file://");
+        showToast("Gagal menyalin. Gunakan tombol Simpan PNG.");
       }
     });
 
@@ -2254,43 +2014,34 @@
         });
         const file = new File([blob], `meme-${Date.now()}.png`, { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: "Meme Buatan Sendiri" });
-          playSfx("save");
-          showToast("Karya berhasil disebar ke alam semesta!");
+          await navigator.share({ files: [file], title: "Pabrik Meme" });
         } else {
-          showToast("Browser ini belum bisa share langsung. Sedot PNG aja!");
+          showToast("Browser ini belum mendukung fitur bagikan.");
         }
       } catch (err) {
-        if (err && err.name !== "AbortError") {
-          showToast("Gagal nyebarin meme, coba lagi bentar.");
-        }
+        if (err && err.name !== "AbortError") showToast("Gagal membagikan gambar.");
       }
     });
 
     function setFullscreen(open) {
-      previewWrap.classList.toggle("fullscreen-mode", open);
-      fullscreenBtn.textContent = open ? "✖ Tutup Bioskop" : "🔍 Mode Bioskop";
+      previewWrap.classList.toggle("fullscreen", open);
     }
 
-    fullscreenBtn.addEventListener("click", () => {
-      setFullscreen(!previewWrap.classList.contains("fullscreen-mode"));
-    });
+    fullscreenBtn.addEventListener("click", () => setFullscreen(!previewWrap.classList.contains("fullscreen")));
     fsCloseBtn.addEventListener("click", () => setFullscreen(false));
 
     document.addEventListener("keydown", (e) => {
       const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
 
-      if (e.key === "Escape" && previewWrap.classList.contains("fullscreen-mode")) {
+      if (e.key === "Escape" && previewWrap.classList.contains("fullscreen")) {
         setFullscreen(false);
         return;
       }
-
       if ((e.key === "Delete" || e.key === "Backspace") && !typing && selectedStickerIndex !== -1) {
         e.preventDefault();
         deleteSelectedSticker();
         return;
       }
-
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey && !typing) {
         if (historyIndex > 0) {
           e.preventDefault();
@@ -2310,8 +2061,7 @@
       localStorage.removeItem(DRAFTS_KEY);
       localStorage.removeItem(LAST_STATE_KEY);
       renderDraftList();
-      playSfx("bonk");
-      showToast("Semua draft & jejak bukti disapu bersih!");
+      showToast("Semua draft dihapus");
     });
 
     document.getElementById("reset-btn").addEventListener("click", () => {
@@ -2319,6 +2069,7 @@
       uploadedImage = null;
       uploadedImageDataUrl = null;
       imageInput.value = "";
+      fileLabelText.textContent = "Unggah gambar";
       templateMode.value = "classic";
       setAspectRatioUI("auto");
       tweetName.value = "Warga Netizen";
@@ -2341,17 +2092,14 @@
       saveLastState();
       snapshotText();
       updateActiveBadge();
-      playSfx("bonk");
-      showToast("Kanvas kosong! Draft lama tetap aman di tab Draft 📁");
+      showToast("Kanvas direset");
     });
 
-    // Inisialisasi awal
-    loadPrefs();
-    const restored = loadLastState();
+    // Init
+    loadLastState();
     loadDraftsFromStorage();
     renderMeme();
     snapshotText();
-    if (restored) showToast("Sesi kemarin dipulihkan. Gas lanjut!");
   </script>
 </body>
 </html>
